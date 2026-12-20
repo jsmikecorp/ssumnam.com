@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#ff5a8c">
+
+  <title>썸남 테스트 | 내 썸 점수와 연애 테스트 무료 확인</title>
+  <meta name="description" content="궁금한 썸 점수를 무료 썸남 테스트로 바로 확인하세요. 성향과 궁합을 바탕으로 연애 테스트 결과와 호감 단계를 쉽고 빠르게 알려 드립니다.">
+  <meta name="keywords" content="썸남, 썸남 점수확인하기, 내썸남 몇점?, 썸 단계분석, 썸남이란, 짝사랑 궁합, MBTI 궁합, 관상 궁합">
+  <link rel="canonical" href="https://ssumnam.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="썸남 (SSUMNAM)">
+  <meta property="og:title" content="썸남 테스트 | 내 썸 점수와 연애 테스트 무료 확인">
+  <meta property="og:description" content="궁금한 썸 점수를 무료 썸남 테스트로 바로 확인하세요. 성향과 궁합을 바탕으로 연애 테스트 결과와 호감 단계를 쉽고 빠르게 알려 드립니다.">
+  <meta property="og:url" content="https://ssumnam.com/">
+
+  <!-- Google AdSense 공식 소유권 확인 메타 태그 & 스크립트 (pub-6148439325789983 적용 완료) -->
+  <meta name="google-adsense-account" content="ca-pub-6148439325789983">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6148439325789983" crossorigin="anonymous"></script>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07080F;
+      --bg-panel: rgba(15, 18, 32, 0.88);
+      --neon-cyan: #00F0FF;
+      --neon-pink: #FF007A;
+      --neon-violet: #A855F7;
+      --neon-lime: #39FF14;
+    }
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: var(--bg-void);
+      color: #F1F5F9;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 240, 255, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 0, 122, 0.12), transparent 38%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .neon-panel {
+      background: var(--bg-panel);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(14px);
+    }
+    .neon-border-cyan {
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.08);
+    }
+    .neon-border-pink {
+      border: 1px solid rgba(255, 0, 122, 0.38);
+      box-shadow: 0 0 24px rgba(255, 0, 122, 0.10);
+    }
+    .neon-btn-primary {
+      background: linear-gradient(90deg, #00F0FF 0%, #8B5CF6 50%, #FF007A 100%);
+      box-shadow: 0 0 24px rgba(255, 0, 122, 0.35), 0 0 12px rgba(0, 240, 255, 0.25);
+    }
+    .story-neon-card {
+      background: radial-gradient(circle at top left, #1E1B4B 0%, #090A14 55%, #3B0726 100%);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.22);
+    }
+    .face-canvas {
+      cursor: crosshair;
+      touch-action: none;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .live-dot {
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    /* 홈 사주 진입 배너 (헤더의 작은 '연애 사주' 버튼은 유지) */
+    .saju-home-banner{display:flex;flex-direction:column;justify-content:center;gap:8px;text-decoration:none;border-radius:24px;padding:20px 18px;box-sizing:border-box;min-height:231px}
+    .saju-home-banner:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}
+    .saju-home-banner__kicker{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:999px}
+    .saju-home-banner__title{font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.02em;margin:0}
+    .saju-home-banner__desc{font-size:14px;line-height:1.55;margin:0}
+    .saju-home-banner__cta{display:inline-block;align-self:flex-start;margin-top:6px;font-size:15px;font-weight:800;padding:10px 16px;border-radius:999px}
+    @media (min-width:640px){
+      .saju-home-banner{display:grid;grid-template-columns:1fr auto;grid-template-areas:"kicker cta" "title cta" "desc cta";align-items:center;column-gap:20px;row-gap:4px;min-height:127px;padding:14px 24px}
+      .saju-home-banner__kicker{grid-area:kicker;justify-self:start;width:max-content}
+      .saju-home-banner__title{grid-area:title;font-size:24px}
+      .saju-home-banner__desc{grid-area:desc;font-size:15px}
+      .saju-home-banner__cta{grid-area:cta;margin-top:0;align-self:center;white-space:nowrap;padding:12px 18px}
+    }
+    .saju-home-banner--love{background:linear-gradient(135deg,#0e7490 0%,#7c3aed 55%,#db2777 100%);color:#fff;border:2px solid rgba(34,211,238,.7);box-shadow:0 0 28px rgba(34,211,238,.28)}
+    .saju-home-banner--love:hover{filter:brightness(1.06)}
+    .saju-home-banner--love .saju-home-banner__kicker{background:rgba(15,23,42,.45);color:#a5f3fc;border:1px solid rgba(165,243,252,.4)}
+    .saju-home-banner--love .saju-home-banner__desc{color:#e0f2fe}
+    .saju-home-banner--love .saju-home-banner__cta{background:#fff;color:#6d28d9}
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-fuchsia-500/30 selection:text-cyan-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[#07080F]/85 backdrop-blur-md border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-fuchsia-600 text-slate-950 font-extrabold text-sm shadow-[0_0_14px_rgba(0,240,255,0.5)] shrink-0">N</span>
+        <span class="font-extrabold text-white tracking-tight text-sm sm:text-lg truncate">SSUMNAM <span class="text-cyan-400 font-mono-num text-xs ml-1">NEON v2.0</span></span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/saju/" class="text-xs font-semibold text-cyan-300 hover:text-white px-3 py-1.5 rounded-lg border border-cyan-400/50 transition">연애 사주</a>
+        <button id="btnReset" type="button" class="text-xs font-semibold text-slate-300 hover:text-cyan-300 px-3 py-1.5 rounded-lg border border-slate-700/80 hover:border-cyan-400/50 transition">초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-9 space-y-7">
+
+    <!-- Neon Hero Banner -->
+    <section class="rounded-3xl neon-panel neon-border-cyan p-6 sm:p-8 relative overflow-hidden">
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2.5">
+          <p class="font-mono-num text-xs text-cyan-400 tracking-wider">DEEP TELEMETRY // FACE + MBTI + SAJU + ZODIAC + NAME + BLOOD + 7-DAY WAVE</p>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight text-white">
+            내썸남 몇점? <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-rose-500">썸남 점수확인하기 &amp; 썸 단계분석</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            <strong>썸남이란</strong> 아직 연인은 아니지만 설렘과 시그널을 주고받는 특별한 사이를 말합니다. 사진 속 얼굴 관상부터 MBTI·사주·별자리·이름점까지 7축 데이터로 <strong>내썸남 몇점?</strong>과 현재 <strong>썸 단계분석</strong>, 7일 고백 골든데이까지 100% 무료로 확인해 보세요.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 shrink-0 text-center">
+          <div class="rounded-2xl bg-slate-900/90 border border-cyan-500/30 px-4 py-3">
+            <p class="font-mono-num text-2xl font-extrabold text-cyan-400">7-AXIS</p>
+            <p class="text-[11px] text-slate-400">복합 연산 변수</p>
+          </div>
+          <div class="rounded-2xl bg-slate-900/90 border border-fuchsia-500/30 px-4 py-3">
+            <p class="font-mono-num text-2xl font-extrabold text-fuchsia-400">100% FREE</p>
+            <p class="text-[11px] text-slate-400">회원가입 없이 즉시 분석</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a href="/saju/" class="saju-home-banner saju-home-banner--love" aria-label="연애 사주: 내 연애운과 두 사람 궁합 보기">
+      <span class="saju-home-banner__kicker">연애 사주 · 궁합</span>
+      <strong class="saju-home-banner__title">내 연애운과 두 사람 궁합 보기</strong>
+      <span class="saju-home-banner__desc">배우자궁과 도화살, 점수 없는 2인 궁합을 쉬운 말로 풀어 드려요. 재미·참고용입니다.</span>
+      <span class="saju-home-banner__cta">연애 사주 보러 가기</span>
+    </a>
+
+    <!-- Input Console -->
+    <section id="inputSection" class="neon-panel rounded-3xl p-5 sm:p-8 space-y-6">
+      <!-- Age Tabs & Presets -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-800">
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-2">타깃 모드 선택 (어투 · 데이트 동선 · 레드플래그 시나리오 변경)</label>
+          <div class="inline-flex p-1 bg-slate-900 border border-slate-800 rounded-xl" role="group" aria-label="연령대 선택">
+            <button type="button" data-age="middle" class="age-tab px-4 py-2 rounded-lg text-sm font-bold transition text-slate-400 hover:text-white">중학생</button>
+            <button type="button" data-age="high" class="age-tab px-4 py-2 rounded-lg text-sm font-bold transition bg-cyan-400 text-slate-950 shadow-[0_0_14px_rgba(0,240,255,0.4)]">고등학생</button>
+            <button type="button" data-age="univ" class="age-tab px-4 py-2 rounded-lg text-sm font-bold transition text-slate-400 hover:text-white">대학생</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-400 font-semibold">샘플 데이터:</span>
+          <button type="button" data-preset="high" class="preset-btn text-xs font-bold px-3 py-1.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">고등학생 예시</button>
+          <button type="button" data-preset="univ" class="preset-btn text-xs font-bold px-3 py-1.5 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30 hover:bg-fuchsia-500/25 transition">대학생 예시</button>
+          <button type="button" data-preset="middle" class="preset-btn text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition">중학생 예시</button>
+        </div>
+      </div>
+
+      <!-- Two Columns: Me & Crush -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Subject A: Me -->
+        <div class="space-y-4 bg-slate-900/75 p-5 rounded-2xl border border-cyan-500/25">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-cyan-300 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#00F0FF]"></span> SUBJECT A · 나 (본인)
+            </h2>
+          </div>
+
+          <!-- Face Selector (Me) -->
+          <div class="bg-slate-950/80 rounded-2xl p-3.5 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-300">얼굴 스캔 (관상 데이터 추출)</span>
+              <div class="flex items-center gap-1.5">
+                <button id="btnSampleMyFace" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">샘플 사진</button>
+                <label class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 hover:bg-cyan-300 cursor-pointer transition">
+                  사진 올리기
+                  <input id="myPhotoInput" type="file" accept="image/*" class="hidden">
+                </label>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="relative w-32 h-24 rounded-xl bg-slate-900 border border-cyan-500/30 overflow-hidden shrink-0">
+                <canvas id="myFaceCanvas" width="160" height="120" class="w-full h-full face-canvas"></canvas>
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <div class="flex items-center gap-2">
+                  <canvas id="myFaceCrop" width="48" height="48" class="w-11 h-11 rounded-full border-2 border-cyan-400 bg-slate-900 shrink-0"></canvas>
+                  <div>
+                    <p id="myFaceTypeLabel" class="text-xs font-bold text-cyan-300">강아지상 (온화형)</p>
+                    <p class="text-[11px] text-slate-400">사진 속 얼굴을 클릭해 타깃팅</p>
+                  </div>
+                </div>
+                <select id="myFaceOverride" class="w-full px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 text-xs text-slate-200">
+                  <option value="auto">AI 스캔 자동 (또는 직접 지정)</option>
+                  <option value="dog">강아지상 (다정·친근)</option>
+                  <option value="cat">고양이상 (시크·매력)</option>
+                  <option value="fox">여우상 (영리·센스)</option>
+                  <option value="rabbit">토끼상 (순수·발랄)</option>
+                  <option value="bear">곰돌이상 (듬직·포근)</option>
+                  <option value="deer">사슴상 (청순·감성)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="myName" class="block text-xs font-semibold text-slate-400 mb-1">이름</label>
+            <input id="myName" type="text" placeholder="예: 김하늘" value="김하늘" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="myBirth" class="block text-xs font-semibold text-slate-400 mb-1">생년월일 (양력)</label>
+              <input id="myBirth" type="date" value="2008-05-14" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+            </div>
+            <div>
+              <label for="myTime" class="block text-xs font-semibold text-slate-400 mb-1">태어난 시간 (선택)</label>
+              <select id="myTime" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                <option value="unknown">모름 (삼주 계산)</option>
+                <option value="0">자시 (23:30~01:29)</option>
+                <option value="2">축시 (01:30~03:29)</option>
+                <option value="4">인시 (03:30~05:29)</option>
+                <option value="6">묘시 (05:30~07:29)</option>
+                <option value="8">진시 (07:30~09:29)</option>
+                <option value="10">사시 (09:30~11:29)</option>
+                <option value="12">오시 (11:30~13:29)</option>
+                <option value="14">미시 (13:30~15:29)</option>
+                <option value="16">신시 (15:30~17:29)</option>
+                <option value="18">유시 (17:30~19:29)</option>
+                <option value="20">술시 (19:30~21:29)</option>
+                <option value="22">해시 (21:30~23:29)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="myMbti" class="block text-xs font-semibold text-slate-400 mb-1">MBTI</label>
+              <select id="myMbti" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"></select>
+            </div>
+            <div>
+              <label for="myBlood" class="block text-xs font-semibold text-slate-400 mb-1">혈액형</label>
+              <select id="myBlood" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                <option value="A">A형</option>
+                <option value="B">B형</option>
+                <option value="O">O형</option>
+                <option value="AB">AB형</option>
+                <option value="unknown">모름</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subject B: Crush -->
+        <div class="space-y-4 bg-slate-900/75 p-5 rounded-2xl border border-fuchsia-500/25">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-fuchsia-300 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-500 shadow-[0_0_8px_#FF007A]"></span> SUBJECT B · 짝사랑 상대
+            </h2>
+            <button id="btnGuessMbti" type="button" class="text-xs font-bold text-fuchsia-400 hover:text-fuchsia-300 underline underline-offset-2">MBTI 모르면? 10초 추론</button>
+          </div>
+
+          <!-- Face Selector (Crush) -->
+          <div class="bg-slate-950/80 rounded-2xl p-3.5 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-300">상대 얼굴 스캔 (단체사진 클릭 OK)</span>
+              <div class="flex items-center gap-1.5">
+                <button id="btnSampleCrushFace" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30 hover:bg-fuchsia-500/25 transition">샘플 단체사진</button>
+                <label class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-fuchsia-500 text-white hover:bg-fuchsia-400 cursor-pointer transition">
+                  사진 올리기
+                  <input id="crushPhotoInput" type="file" accept="image/*" class="hidden">
+                </label>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="relative w-32 h-24 rounded-xl bg-slate-900 border border-fuchsia-500/30 overflow-hidden shrink-0">
+                <canvas id="crushFaceCanvas" width="160" height="120" class="w-full h-full face-canvas"></canvas>
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <div class="flex items-center gap-2">
+                  <canvas id="crushFaceCrop" width="48" height="48" class="w-11 h-11 rounded-full border-2 border-fuchsia-500 bg-slate-900 shrink-0"></canvas>
+                  <div>
+                    <p id="crushFaceTypeLabel" class="text-xs font-bold text-fuchsia-300">고양이상 (시크형)</p>
+                    <p class="text-[11px] text-slate-400">단체사진 속 얼굴을 콕 클릭!</p>
+                  </div>
+                </div>
+                <select id="crushFaceOverride" class="w-full px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900 text-xs text-slate-200">
+                  <option value="auto">AI 스캔 자동 (또는 직접 지정)</option>
+                  <option value="cat">고양이상 (시크·매력)</option>
+                  <option value="dog">강아지상 (다정·친근)</option>
+                  <option value="fox">여우상 (영리·센스)</option>
+                  <option value="rabbit">토끼상 (순수·발랄)</option>
+                  <option value="bear">곰돌이상 (듬직·포근)</option>
+                  <option value="deer">사슴상 (청순·감성)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="crushName" class="block text-xs font-semibold text-slate-400 mb-1">이름</label>
+            <input id="crushName" type="text" placeholder="예: 이도윤" value="이도윤" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="crushBirth" class="block text-xs font-semibold text-slate-400 mb-1">생년월일 (양력)</label>
+              <input id="crushBirth" type="date" value="2008-11-03" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+            </div>
+            <div>
+              <label for="crushTime" class="block text-xs font-semibold text-slate-400 mb-1">태어난 시간 (선택)</label>
+              <select id="crushTime" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                <option value="unknown">모름 (삼주 계산)</option>
+                <option value="0">자시 (23:30~01:29)</option>
+                <option value="2">축시 (01:30~03:29)</option>
+                <option value="4">인시 (03:30~05:29)</option>
+                <option value="6">묘시 (05:30~07:29)</option>
+                <option value="8">진시 (07:30~09:29)</option>
+                <option value="10">사시 (09:30~11:29)</option>
+                <option value="12">오시 (11:30~13:29)</option>
+                <option value="14">미시 (13:30~15:29)</option>
+                <option value="16">신시 (15:30~17:29)</option>
+                <option value="18">유시 (17:30~19:29)</option>
+                <option value="20">술시 (19:30~21:29)</option>
+                <option value="22">해시 (21:30~23:29)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="crushMbti" class="block text-xs font-semibold text-slate-400 mb-1">MBTI</label>
+              <select id="crushMbti" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500"></select>
+            </div>
+            <div>
+              <label for="crushBlood" class="block text-xs font-semibold text-slate-400 mb-1">혈액형</label>
+              <select id="crushBlood" class="w-full px-3 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
+                <option value="O">O형</option>
+                <option value="A">A형</option>
+                <option value="B">B형</option>
+                <option value="AB">AB형</option>
+                <option value="unknown">모름</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-xs text-slate-400">서버 전송 Zero · 모든 사진과 생년월일은 내 기기 브라우저 메모리에서만 연산됩니다.</p>
+        <button id="btnAnalyze" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl neon-btn-primary text-slate-950 font-extrabold text-base hover:brightness-110 active:scale-[0.99] transition">
+          썸남 점수확인하기 · 썸 단계분석
+        </button>
+      </div>
+    </section>
+
+    <!-- DEEP TELEMETRY RESULTS -->
+    <section id="resultSection" class="space-y-6">
+
+      <!-- Row 1: Total Score + Power Balance + Today Date Index -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 neon-panel neon-border-cyan rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="resAgeBadge" class="font-mono-num text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">고등학생 DEEP MODE</span>
+              <span id="resStageBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-500/40">썸 단계분석: 3단계 고백 직전</span>
+            </div>
+            <span id="resTodayDate" class="font-mono-num text-xs text-slate-400"></span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-6">
+            <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#1E293B" stroke-width="10"/>
+                <circle id="scoreArc" cx="60" cy="60" r="52" fill="none" stroke="url(#neonGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition: stroke-dashoffset 0.8s ease;"/>
+                <defs>
+                  <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00F0FF"/>
+                    <stop offset="50%" stop-color="#A855F7"/>
+                    <stop offset="100%" stop-color="#FF007A"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="resTotalScore" class="font-mono-num text-4xl font-extrabold text-white tracking-tight">0</span>
+                <span class="font-mono-num text-[11px] font-bold text-cyan-400">/ 100 PTS</span>
+              </div>
+            </div>
+
+            <div class="text-center sm:text-left space-y-2 flex-1">
+              <h2 id="resTitle" class="text-xl sm:text-2xl font-extrabold text-white"></h2>
+              <p id="resSummary" class="text-sm text-slate-300 leading-relaxed"></p>
+              <div id="resPillars" class="flex flex-wrap justify-center sm:justify-start gap-1.5 pt-1 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Power Balance Bar -->
+          <div class="bg-slate-950/80 rounded-2xl p-4 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-cyan-300" id="powerLeftLabel">나 주도권 50%</span>
+              <span class="text-slate-400 font-mono-num">POWER BALANCE (밀당 주도권)</span>
+              <span class="text-fuchsia-400" id="powerRightLabel">상대 주도권 50%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-fuchsia-500/40 overflow-hidden flex">
+              <div id="powerBarMe" class="h-full bg-cyan-400 transition-all duration-700" style="width: 50%"></div>
+            </div>
+            <p id="powerVerdict" class="text-xs text-slate-300"></p>
+          </div>
+
+          <!-- 7-Factor Breakdown -->
+          <div id="breakdownGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- Today Date Index & DM Telemetry -->
+        <div class="lg:col-span-5 neon-panel neon-border-pink rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono-num text-xs font-bold text-fuchsia-300 bg-fuchsia-500/15 border border-fuchsia-500/30 px-3 py-1 rounded-full">TODAY DATE INDEX</span>
+              <span id="resTodayIljin" class="font-mono-num text-xs text-slate-400"></span>
+            </div>
+            <div class="flex items-baseline gap-2.5 mt-3">
+              <span id="resDateIndex" class="font-mono-num text-5xl font-extrabold text-fuchsia-400 tracking-tight">0%</span>
+              <span id="resDateLabel" class="text-sm font-bold text-white"></span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mt-3">
+              <div id="resDateBar" class="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+            </div>
+            <p id="resTimingTip" class="text-sm text-slate-300 leading-relaxed mt-4"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-slate-950/80 rounded-2xl p-3.5 border border-slate-800">
+              <p class="text-[11px] font-bold text-slate-400">카톡·DM 읽씹 회피율</p>
+              <p id="resDmSurvival" class="font-mono-num text-2xl font-extrabold text-emerald-400 mt-1">0%</p>
+            </div>
+            <div class="bg-slate-950/80 rounded-2xl p-3.5 border border-slate-800">
+              <p class="text-[11px] font-bold text-slate-400">30일 내 연인 전환율</p>
+              <p id="resCoupleProb" class="font-mono-num text-2xl font-extrabold text-amber-400 mt-1">0%</p>
+            </div>
+          </div>
+
+          <div class="bg-fuchsia-950/35 rounded-2xl p-4 border border-fuchsia-500/30">
+            <p class="text-xs font-bold text-fuchsia-300 mb-1">오늘의 도파민 미션</p>
+            <p id="resDailyMission" class="text-sm text-white font-medium"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: 6-Axis Radar Chart & 7-Day Wave Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 neon-panel rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-white">6축 심층 연애 케미 레이더</h3>
+              <p class="text-xs text-slate-400">도파민 · 텐션 · 질투심 · 화해력 · 전환율 · 친구→연인</p>
+            </div>
+            <span class="font-mono-num text-xs text-cyan-400">DATA RADAR</span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 neon-panel rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-white">향후 7일 호감도·고백 성공 파동</h3>
+              <p id="resPeakDayLabel" class="text-xs text-fuchsia-300 font-semibold"></p>
+            </div>
+            <span class="font-mono-num text-xs text-fuchsia-400">7-DAY WAVE</span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="waveChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Deep Face Physiognomy Telemetry + Red Flag Warning -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 neon-panel rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-white">얼굴 관상 시너지 스캔 리포트</h3>
+            <span id="resFaceBadge" class="font-mono-num text-xs font-bold text-cyan-300 bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 rounded-full"></span>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-5">
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="text-center">
+                <canvas id="resMyFacePreview" width="64" height="64" class="w-16 h-16 rounded-full border-2 border-cyan-400 mx-auto bg-slate-900"></canvas>
+                <p id="resMyFaceTag" class="text-xs font-bold text-cyan-300 mt-1.5"></p>
+              </div>
+              <span class="font-mono-num text-lg font-extrabold text-fuchsia-400">×</span>
+              <div class="text-center">
+                <canvas id="resCrushFacePreview" width="64" height="64" class="w-16 h-16 rounded-full border-2 border-fuchsia-500 mx-auto bg-slate-900"></canvas>
+                <p id="resCrushFaceTag" class="text-xs font-bold text-fuchsia-300 mt-1.5"></p>
+              </div>
+            </div>
+            <div class="space-y-3 flex-1">
+              <p id="resFaceComment" class="text-sm text-slate-300 leading-relaxed"></p>
+              <div id="resFaceMetrics" class="grid grid-cols-3 gap-2 text-center"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-3xl bg-rose-950/40 border border-rose-500/40 p-6 space-y-3 shadow-[0_0_24px_rgba(244,63,94,0.12)]">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-num text-xs font-extrabold text-rose-400 tracking-wider">⚠ RED FLAG WARNING</span>
+            <span id="resRiskLevel" class="font-mono-num text-xs font-bold px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300"></span>
+          </div>
+          <h3 class="text-base font-extrabold text-white">이 조합이 엇갈리는 치명적 순간</h3>
+          <p id="resRedFlagText" class="text-sm text-rose-100/90 leading-relaxed"></p>
+          <div class="pt-2 border-t border-rose-500/20">
+            <p class="text-xs font-bold text-emerald-300 mb-1">생존 회피 솔루션</p>
+            <p id="resRedFlagFix" class="text-xs text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Date Spots & OOTD Colors -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="neon-panel rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-white">추천 놀거리 · 데이트 코스</h3>
+            <span id="resSpotTag" class="text-xs font-bold text-cyan-300 bg-cyan-500/15 px-2.5 py-1 rounded-lg"></span>
+          </div>
+          <ul id="resDateSpots" class="space-y-2.5"></ul>
+        </div>
+
+        <div class="neon-panel rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-white">호감도 상승 OOTD 컬러</h3>
+            <span id="resOotdElement" class="text-xs font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-lg"></span>
+          </div>
+          <div id="resColorSwatches" class="grid grid-cols-2 gap-3"></div>
+          <p id="resOotdTip" class="text-sm text-slate-300 leading-relaxed pt-1"></p>
+        </div>
+      </div>
+
+      <!-- Row 5: 4 Lucky Items -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="neon-panel rounded-2xl p-5">
+          <p class="font-mono-num text-[11px] font-bold text-slate-400 mb-1">LUCKY NUMBER</p>
+          <p id="resLuckyNum" class="font-mono-num text-2xl font-extrabold text-cyan-400 mb-1.5"></p>
+          <p id="resLuckyNumTip" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="neon-panel rounded-2xl p-5">
+          <p class="font-mono-num text-[11px] font-bold text-slate-400 mb-1">LUCKY DIRECTION</p>
+          <p id="resLuckyDir" class="text-2xl font-extrabold text-emerald-400 mb-1.5"></p>
+          <p id="resLuckyDirTip" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="neon-panel rounded-2xl p-5">
+          <p class="font-mono-num text-[11px] font-bold text-slate-400 mb-1">LUCKY SCENT</p>
+          <p id="resLuckyScent" class="text-lg font-extrabold text-amber-300 mb-1.5 leading-snug"></p>
+          <p id="resLuckyScentTip" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="neon-panel rounded-2xl p-5">
+          <p class="font-mono-num text-[11px] font-bold text-slate-400 mb-1">LUCKY FLOWER</p>
+          <p id="resLuckyFlower" class="text-lg font-extrabold text-fuchsia-400 mb-1.5 leading-snug"></p>
+          <p id="resLuckyFlowerTip" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Row 6: Neon Story Share Card & Deep Report -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-6 neon-panel rounded-3xl p-6 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-white">인스타 스토리 네온 공유 카드</h3>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer select-none">
+              <input id="toggleBlur" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-400">
+              상대 얼굴·이름 숨김 (짝사랑 보호)
+            </label>
+          </div>
+          <div class="story-neon-card rounded-2xl p-6 text-white text-center space-y-3">
+            <p class="font-mono-num text-[11px] tracking-widest text-cyan-300 font-bold">SSUMNAM NEON DEEP SCAN</p>
+            <p id="cardNames" class="text-lg font-extrabold"></p>
+            <p id="cardScore" class="font-mono-num text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-fuchsia-400"></p>
+            <p id="cardTagline" class="text-sm text-slate-200"></p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs">
+              <span id="cardFacePill" class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200"></span>
+              <span id="cardColorPill" class="px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/30 text-fuchsia-200"></span>
+              <span id="cardFlowerPill" class="px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-200"></span>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <button id="btnShareImage" type="button" class="w-full py-3.5 rounded-xl neon-btn-primary text-slate-950 text-sm font-extrabold hover:brightness-110 transition">
+              카톡·인스타로 결과 이미지 바로 공유하기
+            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="btnSaveCardImg" type="button" class="py-2.5 px-3 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs sm:text-sm font-bold hover:bg-cyan-500/25 transition">
+                9:16 이미지 저장
+              </button>
+              <button id="btnCopyShare" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold hover:bg-slate-700 transition">
+                요약 텍스트 복사
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 neon-panel neon-border-pink rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <span class="font-mono-num inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">SECRET REPORT · 100% FREE</span>
+            <h3 class="text-xl font-extrabold text-white">상대방의 숨은 속마음 &amp; 7일 고백 시나리오</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">회원가입이나 결제 없이 상대방의 호감 시그널과 선톡 멘트 예시를 바로 확인할 수 있습니다.</p>
+          </div>
+          <div id="premiumUnlockedBox" class="hidden bg-slate-950/90 border border-emerald-400/40 rounded-2xl p-4 text-sm text-slate-200 leading-relaxed"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         ADSENSE APPROVAL CONTENT: ORIGINAL GUIDE, ARTICLES & FAQ
+         (구글 애드센스 심사용 고품질 텍스트 콘텐츠 & 정책 섹션)
+         ========================================================= -->
+    <section id="guideSection" class="neon-panel rounded-3xl p-6 sm:p-8 space-y-8 border border-slate-800">
+      <div class="space-y-2 border-b border-slate-800 pb-5">
+        <span class="font-mono-num text-xs font-bold text-cyan-400">METHODOLOGY &amp; EDITORIAL GUIDE</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">썸남이란? · 내썸남 몇점? &amp; 썸 단계분석 가이드</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          <strong>썸남이란</strong> 사귀기 직전 단계에서 서로 호감을 확인하며 연락과 만남을 이어가는 남성을 뜻하는 신조어입니다. <strong>썸남 점수확인하기</strong> 서비스는 "<strong>내썸남 몇점?</strong>"이 궁금한 중·고·대학생을 위해 전통 사주팔자(삼주·일진), 서양 12별자리, MBTI, 관상 인상 분석, 이름점, 혈액형을 100점 만점으로 통합 계산하고, 1~4단계 <strong>썸 단계분석</strong> 결과까지 무료로 제공합니다.
+        </p>
+      </div>
+
+      <!-- 3 Editorial Mini-Articles -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-300 leading-relaxed">
+        <article class="bg-slate-950/75 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+          <h3 class="text-base font-extrabold text-cyan-300">1. 태어난 시간을 몰라도 정확한 삼주·오행 분석</h3>
+          <p>
+            정통 사주팔자는 년·월·일·시의 4기둥(8글자)을 보지만, 짝사랑 상대의 출생 시각을 알기는 어렵습니다. 썸남은 생년월일만으로 산출되는 <strong>삼주(년주·월주·일주)</strong>의 일간(나를 대표하는 천간)과 목·화·토·금·수 오행 분포를 계산하여 두 사람에게 부족한 기운을 보완해 주는 행운의 색상(OOTD), 방위, 숫자, 향기를 도출합니다.
+          </p>
+        </article>
+        <article class="bg-slate-950/75 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+          <h3 class="text-base font-extrabold text-fuchsia-300">2. MBTI 성향과 밀당 주도권·레드플래그 해석</h3>
+          <p>
+            외향(E)과 내향(I), 감정(F)과 사고(T)의 차이는 1020세대의 메신저·DM 대화에서 가장 흔한 오해를 만듭니다. 예를 들어 T 성향의 짧은 답장을 F 성향이 무관심으로 오해하거나, 서로 자존심을 세우다 연락이 끊기는 패턴을 사전에 짚어주고, 연령대(중·고·대학생) 생활 동선에 맞는 현실적인 데이트 코스를 제안합니다.
+          </p>
+        </article>
+        <article class="bg-slate-950/75 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+          <h3 class="text-base font-extrabold text-emerald-300">3. 매일 바뀌는 7일 호감도 파동과 일진</h3>
+          <p>
+            정적인 성격 궁합은 매번 같은 결과만 나오지만, 동양 역학에서 매일 바뀌는 <strong>일진(日辰)</strong>은 그날의 감정선과 소통 운에 영향을 줍니다. 썸남은 오늘부터 7일간 두 사람의 일주와 일진의 상성을 시계열 파동 그래프로 시각화해, 가벼운 안부 인사나 약속을 제안하기 좋은 '골든데이'를 안내합니다.
+          </p>
+        </article>
+      </div>
+
+      <!-- Practical Crush Tips -->
+      <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-3">
+        <h3 class="text-base font-extrabold text-white">중·고·대학생 짝사랑 성공을 위한 실전 소통 체크리스트</h3>
+        <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5">
+          <li><strong>공통 접점 활용하기:</strong> 무작정 "뭐해?"라고 묻기보다 같은 수업·과제·동아리, 혹은 상대가 좋아하는 음악·웹툰·유튜브 영상처럼 답장하기 쉬운 소재로 첫 마디를 열어보세요.</li>
+          <li><strong>과도한 의미 부여 줄이기:</strong> 읽씹이나 늦은 답장은 학원, 시험, 아르바이트 등 일상 일정 때문인 경우가 많습니다. 답장 속도에 일희일비하지 않고 여유로운 템포를 유지하는 것이 매력도를 높입니다.</li>
+          <li><strong>짧고 부담 없는 오프라인 접점:</strong> 처음부터 긴 데이트를 잡기보다 하교 길 10분 동행, 공강 시간 커피 한 잔, 인생네컷 4컷 촬영처럼 가볍고 즐거운 기억을 먼저 쌓는 것이 효과적입니다.</li>
+        </ul>
+      </div>
+
+      <!-- FAQ -->
+      <div class="space-y-3">
+        <h3 class="text-base font-extrabold text-white">자주 묻는 질문 (FAQ)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-1">
+            <p class="font-bold text-cyan-300">Q. 업로드한 얼굴 사진이나 이름·생일이 서버에 저장되나요?</p>
+            <p class="text-slate-300">아니요. 썸남은 회원가입이 없는 비회원 웹 서비스이며, 입력하신 이름·생년월일과 얼굴 사진은 외부 서버로 일절 전송되지 않고 사용자의 기기 브라우저 메모리 안에서만 즉시 계산된 뒤 페이지를 닫으면 사라집니다.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-1">
+            <p class="font-bold text-cyan-300">Q. 무료 서비스인데 비용이 청구되나요?</p>
+            <p class="text-slate-300">모든 궁합 분석, 관상 스캔, 7일 파동 그래프, 데이트 추천 기능은 100% 무료로 제공됩니다. 서비스 운영 및 서버 유지는 웹페이지에 게재되는 광고 수익으로 충당됩니다.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-1">
+            <p class="font-bold text-cyan-300">Q. 단체 사진에서도 특정 한 사람의 얼굴만 선택할 수 있나요?</p>
+            <p class="text-slate-300">네, 가능합니다. 사진을 올린 뒤 미리보기 캔버스에서 원하는 사람의 얼굴 부분을 손가락이나 마우스로 직접 클릭하면 해당 영역만 원형으로 확대 추출해 관상 분석에 반영합니다.</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-1">
+            <p class="font-bold text-cyan-300">Q. 궁합 점수가 낮게 나오면 정말 안 맞는 건가요?</p>
+            <p class="text-slate-300">궁합 점수는 서로 다른 기질을 이해하기 위한 참고 지표일 뿐입니다. 점수가 낮게 나온 조합일수록 '레드플래그 경고'와 '생존 회피 솔루션'을 참고해 대화 방식을 조율하면 오히려 더 오래가는 관계가 될 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pt-6 pb-10 text-center text-xs text-slate-400 border-t border-slate-800/80 space-y-3">
+      <div class="flex flex-wrap items-center justify-center gap-4 font-semibold text-slate-300">
+        <button type="button" data-policy="about" class="policy-btn hover:text-cyan-300 transition">서비스 소개</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-policy="privacy" class="policy-btn hover:text-cyan-300 transition">개인정보처리방침</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-policy="terms" class="policy-btn hover:text-cyan-300 transition">이용약관 및 면책조항</button>
+        <span class="text-slate-700">|</span>
+        <button type="button" data-policy="contact" class="policy-btn hover:text-cyan-300 transition">문의하기</button>
+        <span class="text-slate-700">|</span>
+        <a href="/saju/" class="hover:text-cyan-300 transition">연애 사주</a>
+        <span class="text-slate-700">|</span>
+        <a href="/saju/#gunghap" class="hover:text-cyan-300 transition">2인 궁합</a>
+      </div>
+      <p class="text-slate-500">© 2026 SSUMNAM NEON. All rights reserved. 본 사이트는 재미와 자기이해를 위한 참고용 콘텐츠를 제공하며, 모든 입력 정보는 브라우저 내에서만 처리됩니다.</p>
+    </footer>
+  </main>
+
+  <!-- MBTI Inference Modal -->
+  <div id="mbtiModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl text-white">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-cyan-300">짝사랑 상대 MBTI 10초 추론</h3>
+        <button id="closeMbtiModal" type="button" class="text-slate-400 hover:text-white font-bold text-lg px-2">✕</button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div>
+          <p class="font-semibold text-slate-200 mb-1.5">1. 쉬는 시간이나 모임에서 그 사람은?</p>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-950 cursor-pointer"><input type="radio" name="qEI" value="E" checked> 먼저 말 걸고 활발함</label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-950 cursor-pointer"><input type="radio" name="qEI" value="I"> 조용히 친한 애랑만 있음</label>
+          </div>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-200 mb-1.5">2. 내가 고민을 털어놓았을 때 반응은?</p>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-950 cursor-pointer"><input type="radio" name="qTF" value="F" checked> "헐 진짜 속상했겠다"</label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-950 cursor-pointer"><input type="radio" name="qTF" value="T"> "그래서 해결은 어떻게 했어?"</label>
+          </div>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-200 mb-1.5">3. 약속이나 과제 스타일은?</p>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-950 cursor-pointer"><input type="radio" name="qJP" value="J" checked> 미리 계획 짜고 칼답</label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-950 cursor-pointer"><input type="radio" name="qJP" value="P"> 즉흥적이고 자유분방함</label>
+          </div>
+        </div>
+      </div>
+      <button id="applyMbtiGuess" type="button" class="w-full py-3 rounded-xl neon-btn-primary text-slate-950 font-extrabold text-sm">추론된 MBTI 적용하기</button>
+    </div>
+  </div>
+
+  <!-- Generated 9:16 PNG Share Modal (In-App Browser Long-Press Save Support) -->
+  <div id="imageShareModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-cyan-500/40 rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl text-white my-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="font-mono-num text-[11px] font-bold text-cyan-400">9:16 STORY PNG</p>
+          <h3 class="text-base font-extrabold text-white">결과 카드 이미지 완성!</h3>
+        </div>
+        <button id="closeImageShareModal" type="button" class="text-slate-400 hover:text-white font-bold text-lg px-2">✕</button>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 max-h-[56vh] flex items-center justify-center">
+        <img id="generatedCardImg" alt="썸남 궁합 결과 카드" class="w-full h-auto max-h-[56vh] object-contain">
+      </div>
+      <p class="text-center text-xs text-slate-300">카톡·인스타 인앱 브라우저에서는 위 이미지를 <strong>꾹 눌러 사진첩에 저장</strong>할 수 있어요.</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="btnModalNativeShare" type="button" class="py-2.5 rounded-xl neon-btn-primary text-slate-950 font-extrabold text-xs">외부 앱으로 공유</button>
+        <button id="btnModalDownloadPng" type="button" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-cyan-300 font-bold text-xs hover:bg-slate-700 transition">PNG 파일 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Policy & Trust Info Modal (AdSense Required Policies) -->
+  <div id="policyModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-xl w-full p-6 sm:p-7 space-y-4 shadow-2xl text-white my-8">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="policyModalTitle" class="text-lg font-extrabold text-cyan-300">정책 안내</h3>
+        <button id="closePolicyModal" type="button" class="text-slate-400 hover:text-white font-bold text-lg px-2">✕</button>
+      </div>
+      <div id="policyModalBody" class="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto pr-1"></div>
+      <button id="btnPolicyOk" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">닫기</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-cyan-400 text-slate-950 text-sm font-extrabold px-5 py-3 rounded-full shadow-[0_0_20px_rgba(0,240,255,0.45)] transition"></div>
+
+  <script>
+    const MBTI_LIST = ['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'];
+    const ELEMENTS = ['목(木)', '화(火)', '토(土)', '금(金)', '수(水)'];
+    const CHEONGAN = ['갑','을','병','정','무','기','경','신','임','계'];
+    const JIJI = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+    const CHEONGAN_EL = [0,0,1,1,2,2,3,3,4,4];
+
+    const FACE_TYPES = {
+      dog: { label: '강아지상', mood: '다정·친근형' },
+      cat: { label: '고양이상', mood: '시크·매력형' },
+      fox: { label: '여우상', mood: '영리·센스형' },
+      rabbit: { label: '토끼상', mood: '순수·발랄형' },
+      bear: { label: '곰돌이상', mood: '듬직·포근형' },
+      deer: { label: '사슴상', mood: '청순·감성형' }
+    };
+
+    const ZODIACS = [
+      { name: '염소자리', el: '땅', start: [12,22], end: [1,19] },
+      { name: '물병자리', el: '공기', start: [1,20], end: [2,18] },
+      { name: '물고기자리', el: '물', start: [2,19], end: [3,20] },
+      { name: '양자리', el: '불', start: [3,21], end: [4,19] },
+      { name: '황소자리', el: '땅', start: [4,20], end: [5,20] },
+      { name: '쌍둥이자리', el: '공기', start: [5,21], end: [6,21] },
+      { name: '게자리', el: '물', start: [6,22], end: [7,22] },
+      { name: '사자자리', el: '불', start: [7,23], end: [8,22] },
+      { name: '처녀자리', el: '땅', start: [8,23], end: [9,22] },
+      { name: '천칭자리', el: '공기', start: [9,23], end: [10,22] },
+      { name: '전갈자리', el: '물', start: [10,23], end: [11,22] },
+      { name: '사수자리', el: '불', start: [11,23], end: [12,21] }
+    ];
+
+    const ELEMENT_ASSETS = {
+      0: {
+        name: '목(木) · 성장과 설렘',
+        colors: [{ name: '세이지 그린', hex: '#4D7C5B' }, { name: '크림 아이보리', hex: '#F3EFE0' }],
+        ootd: { middle: '교복 위에 올리브·세이지 톤 니트나 가디건을 걸치면 부드러운 인상을 줘요.', high: '교복 셔츠에 연한 민트·크림색 포인트 양말이나 후드집업이 잘 어울려요.', univ: '린넨 셔츠나 카키 톤 아우터로 편안하고 지적인 캠퍼스 룩을 연출해 보세요.' },
+        num: '3, 8', numTip: '오전 3교시 쉬는 시간이나 8분 단위에 연락하면 대화가 자연스럽게 이어져요.',
+        dir: '동쪽', dirTip: '교실이나 도서관, 카페에 앉을 때 동쪽 창가 자리를 잡으면 시선이 잘 마주쳐요.',
+        scent: '싱그러운 우디·그린티', scentTip: '풀잎처럼 부담 없는 섬유유연제나 그린티 계열 미스트가 호감을 높여줘요.',
+        flower: '프리지아', flowerTip: '꽃말: "당신의 새로운 시작을 응원해" — 산뜻한 첫인상을 남기는 날이에요.'
+      },
+      1: {
+        name: '화(火) · 열정과 표현',
+        colors: [{ name: '로즈 코랄', hex: '#E11D48' }, { name: '웜 피치', hex: '#FB923C' }],
+        ootd: { middle: '따뜻한 코랄빛 헤어핀이나 피치 톤 맨투맨으로 밝은 에너지를 줘보세요.', high: '버건디나 웜 레드 포인트 머플러·필통 같은 작은 소품이 시선을 끌어요.', univ: '로즈 브라운 니트나 따뜻한 살구빛 블러셔·상의로 생기를 더해보세요.' },
+        num: '2, 7', numTip: '오후 2시나 7시쯤 가벼운 릴스·짤 하나를 공유하며 말을 걸기 좋은 숫자예요.',
+        dir: '남쪽', dirTip: '남쪽 방향에 있는 분식집, 카페, 정문 쪽 동선에서 우연히 마주칠 확률이 높아요.',
+        scent: '달콤한 피치·시트러스', scentTip: '자몽이나 복숭아처럼 톡 쏘고 상큼한 향이 상대의 기억에 오래 남아요.',
+        flower: '라넌큘러스', flowerTip: '꽃말: "매력적인 그대" — 오늘 먼저 웃으며 인사하면 호감도가 급상승해요.'
+      },
+      2: {
+        name: '토(土) · 신뢰와 안정',
+        colors: [{ name: '버터 옐로우', hex: '#EAB308' }, { name: '모카 베이지', hex: '#A88B73' }],
+        ootd: { middle: '포근한 베이지 후드나 크림색 에코백이 편안하고 다정한 느낌을 줘요.', high: '오트밀 가디건이나 카멜 톤 백팩 키링으로 안정감 있는 무드를 챙기세요.', univ: '트렌치 베이지나 버터 컬러 니트로 믿음직하고 세련된 분위기를 내보세요.' },
+        num: '5, 10', numTip: '5분 일찍 도착해 기다리거나 10글자 내외의 담백한 톡이 가장 효과적이에요.',
+        dir: '중앙·실내', dirTip: '학교 매점, 학생회관, 카페 중앙 테이블처럼 사람들이 모이는 공간이 행운이에요.',
+        scent: '포근한 바닐라·코튼', scentTip: '방금 빤 이불 같은 코튼 비누향이나 은은한 바닐라 머스크가 찰떡이에요.',
+        flower: '해바라기', flowerTip: '꽃말: "당신만 바라봐요" — 꾸준하고 진심 어린 태도가 통하는 날이에요.'
+      },
+      3: {
+        name: '금(金) · 선명한 매력',
+        colors: [{ name: '퓨어 화이트', hex: '#F1F5F9' }, { name: '실버 그레이', hex: '#64748B' }],
+        ootd: { middle: '깔끔한 흰색 운동화나 실버 포인트 목걸이·반지가 단정함을 살려줘요.', high: '깨끗하게 다린 화이트 셔츠와 차콜 그레이 니트 조끼 조합이 최고예요.', univ: '미니멀한 화이트 셔츠에 실버 액세서리를 매치하면 세련된 인상을 줍니다.' },
+        num: '4, 9', numTip: '4시 9분 등 오후 늦은 시간대에 하교·귀가 인사를 건네면 여운이 길게 남아요.',
+        dir: '서쪽', dirTip: '서쪽 방향의 학원가, 서점, 노을이 보이는 산책로가 대화를 깊게 만들어줘요.',
+        scent: '깔끔한 화이트 머스크', scentTip: '군더더기 없이 맑은 비누향이나 시더우드 향이 지적인 매력을 더해줘요.',
+        flower: '안개꽃', flowerTip: '꽃말: "맑은 마음, 사랑의 성공" — 조용하지만 확실하게 마음이 전해져요.'
+      },
+      4: {
+        name: '수(水) · 감성과 스며듦',
+        colors: [{ name: '미드나잇 네이비', hex: '#1E3A8A' }, { name: '라벤더 블루', hex: '#6366F1' }],
+        ootd: { middle: '짙은 네이비 집업이나 파스텔 블루 포인트로 차분한 분위기를 만들어 보세요.', high: '네이비 톤 교복 마이·니트에 연보라빛 소품을 더하면 신비로운 무드가 살아요.', univ: '인디고 데님이나 네이비 슬랙스에 라벤더 포인트 셔츠로 감성을 채워보세요.' },
+        num: '1, 6', numTip: '오늘 밤 10시 16분이나 1시간 간격의 느긋한 템포로 밤 톡을 이어가 보세요.',
+        dir: '북쪽', dirTip: '조용한 북쪽 방향 카페, 도서관, 한적한 공원 벤치가 속마음을 나누기 좋아요.',
+        scent: '시원한 아쿠아·라벤더', scentTip: '비 온 뒤 숲길 같은 아쿠아향이나 차분한 라벤더 향이 긴장을 풀어줘요.',
+        flower: '물망초', flowerTip: '꽃말: "나를 잊지 마세요" — 밤에 나누는 짧은 대화가 큰 울림을 줍니다.'
+      }
+    };
+
+    const DATE_SPOTS = {
+      middle: {
+        E: ['인생네컷 + 코인노래방 2시간 코스', '학교 앞 떡볶이 먹고 문구점·가챠샵 구경', '주말 실내 보드게임 카페 & 방탈출 입문'],
+        I: ['조용한 동네 북카페에서 같이 만화책 읽기', '방과 후 편의점 아이스크림 먹고 공원 산책', '함께 그림 그리거나 키링 만들기 공방']
+      },
+      high: {
+        E: ['야자·학원 끝나고 인생네컷 4컷 찍고 코노 달리기', '핫한 동네 길거리 디저트·크로플 먹방 투어', '주말 볼링장·오락실 펌프 내기 데이트'],
+        I: ['조용한 스터디카페 옆 감성 카페에서 같이 공부하기', '하교 후 노을 지는 운동장/천변 산책로 걷기', '독립서점 구경 후 조용한 디저트 카페 가기']
+      },
+      univ: {
+        E: ['성수·연남동 팝업스토어 투어 & 포토부스', '한강 피크닉 치맥(낮엔 커피, 저녁엔 야경)', '전시회 관람 후 분위기 좋은 캐주얼 펍/LP바'],
+        I: ['연희동·서촌 조용한 핸드드립 카페 & 소품샵', '캠퍼스 도서관 공부 후 학교 앞 숨은 맛집 저녁', '독립영화관 심야 영화 & 야간 한강 산책']
+      }
+    };
+
+    let currentAge = 'high';
+    let radarChartInst = null;
+    let waveChartInst = null;
+    let lastResultData = null;
+    let lastCardDataUrl = null;
+
+    const faceState = {
+      my: { img: null, box: { x: 80, y: 60, r: 28 }, detectedType: 'dog', pixelSeed: 74 },
+      crush: { img: null, box: { x: 112, y: 58, r: 24 }, detectedType: 'cat', pixelSeed: 82 }
+    };
+
+    function drawSamplePhoto(who, isGroup) {
+      const off = document.createElement('canvas');
+      off.width = 320;
+      off.height = 240;
+      const ctx = off.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 320, 240);
+      grad.addColorStop(0, isGroup ? '#312E81' : '#0F172A');
+      grad.addColorStop(1, isGroup ? '#701A75' : '#1E1B4B');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 320, 240);
+
+      if (isGroup) {
+        const people = [
+          { cx: 75, cy: 115, skin: '#FDE6D2', hair: '#0F172A', shirt: '#06B6D4' },
+          { cx: 160, cy: 105, skin: '#FFE4C4', hair: '#3B0764', shirt: '#EC4899' },
+          { cx: 245, cy: 118, skin: '#FCD5B5', hair: '#1E293B', shirt: '#10B981' }
+        ];
+        people.forEach(p => drawCartoonFace(ctx, p.cx, p.cy, 28, p.skin, p.hair, p.shirt));
+      } else {
+        drawCartoonFace(ctx, 160, 115, 42, '#FFE4C4', '#0F172A', '#38BDF8');
+      }
+
+      const img = new Image();
+      img.onload = () => {
+        faceState[who].img = img;
+        faceState[who].box = isGroup ? { x: 122, y: 58, r: 22 } : { x: 80, y: 58, r: 30 };
+        renderFaceSelector(who);
+      };
+      img.src = off.toDataURL();
+    }
+
+    function drawCartoonFace(ctx, cx, cy, r, skin, hair, shirt) {
+      ctx.fillStyle = shirt;
+      ctx.beginPath();
+      ctx.arc(cx, cy + r * 1.45, r * 1.1, Math.PI, 0);
+      ctx.fill();
+
+      ctx.fillStyle = hair;
+      ctx.beginPath();
+      ctx.arc(cx, cy - r * 0.12, r * 1.08, Math.PI * 0.85, Math.PI * 2.15);
+      ctx.fill();
+
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#0F172A';
+      ctx.beginPath();
+      ctx.arc(cx - r * 0.32, cy - r * 0.05, r * 0.1, 0, Math.PI * 2);
+      ctx.arc(cx + r * 0.32, cy - r * 0.05, r * 0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#FF007A';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy + r * 0.22, r * 0.28, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    }
+
+    function renderFaceSelector(who) {
+      const canvas = document.getElementById(who === 'my' ? 'myFaceCanvas' : 'crushFaceCanvas');
+      const cropCanvas = document.getElementById(who === 'my' ? 'myFaceCrop' : 'crushFaceCrop');
+      const resPreview = document.getElementById(who === 'my' ? 'resMyFacePreview' : 'resCrushFacePreview');
+      const state = faceState[who];
+      if (!state.img) return;
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(state.img, 0, 0, canvas.width, canvas.height);
+
+      const { x, y, r } = state.box;
+      ctx.strokeStyle = who === 'my' ? '#00F0FF' : '#FF007A';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(x - r, y - r, r * 2, r * 2);
+
+      const sx = Math.max(0, ((x - r) / canvas.width) * state.img.width);
+      const sy = Math.max(0, ((y - r) / canvas.height) * state.img.height);
+      const sw = Math.min(state.img.width - sx, ((r * 2) / canvas.width) * state.img.width);
+      const sh = Math.min(state.img.height - sy, ((r * 2) / canvas.height) * state.img.height);
+
+      [cropCanvas, resPreview].forEach(target => {
+        const tctx = target.getContext('2d');
+        tctx.clearRect(0, 0, target.width, target.height);
+        if (sw > 0 && sh > 0) {
+          tctx.drawImage(state.img, sx, sy, sw, sh, 0, 0, target.width, target.height);
+        }
+      });
+
+      try {
+        const cctx = cropCanvas.getContext('2d');
+        const pixels = cctx.getImageData(0, 0, cropCanvas.width, cropCanvas.height).data;
+        let sumR = 0, sumB = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          sumR += pixels[i];
+          sumB += pixels[i + 2];
+        }
+        const keys = Object.keys(FACE_TYPES);
+        const idx = Math.floor((sumR + sumB + Math.round(x * 3)) % keys.length);
+        state.detectedType = keys[idx];
+        state.pixelSeed = 70 + ((sumR + Math.round(y)) % 28);
+      } catch (e) {
+        state.detectedType = who === 'my' ? 'dog' : 'cat';
+        state.pixelSeed = 81;
+      }
+
+      const overrideVal = document.getElementById(who === 'my' ? 'myFaceOverride' : 'crushFaceOverride').value;
+      const finalType = overrideVal === 'auto' ? state.detectedType : overrideVal;
+      const ft = FACE_TYPES[finalType];
+      document.getElementById(who === 'my' ? 'myFaceTypeLabel' : 'crushFaceTypeLabel').textContent = `${ft.label} (${ft.mood})`;
+    }
+
+    function bindFaceCanvas(who) {
+      const canvas = document.getElementById(who === 'my' ? 'myFaceCanvas' : 'crushFaceCanvas');
+      const input = document.getElementById(who === 'my' ? 'myPhotoInput' : 'crushPhotoInput');
+      const override = document.getElementById(who === 'my' ? 'myFaceOverride' : 'crushFaceOverride');
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const cx = Math.max(24, Math.min(canvas.width - 24, (e.clientX - rect.left) * scaleX));
+        const cy = Math.max(24, Math.min(canvas.height - 24, (e.clientY - rect.top) * scaleY));
+        faceState[who].box = { x: cx, y: cy, r: 24 };
+        renderFaceSelector(who);
+        runAnalysis();
+        showToast('얼굴 영역 재스캔 완료! 관상 데이터가 갱신되었습니다.');
+      });
+
+      input.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            faceState[who].img = img;
+            faceState[who].box = { x: 80, y: 60, r: 26 };
+            renderFaceSelector(who);
+            runAnalysis();
+            showToast('사진 업로드 완료! 얼굴 위치를 클릭해 맞춰보세요.');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      override.addEventListener('change', () => {
+        renderFaceSelector(who);
+        runAnalysis();
+      });
+    }
+
+    function getActiveFaceType(who) {
+      const overrideVal = document.getElementById(who === 'my' ? 'myFaceOverride' : 'crushFaceOverride').value;
+      return overrideVal === 'auto' ? faceState[who].detectedType : overrideVal;
+    }
+
+    function calcFaceScore(t1, t2) {
+      const impact = Math.min(98, Math.round((faceState.my.pixelSeed + faceState.crush.pixelSeed) / 2));
+      const eyeFreq = Math.min(97, 74 + ((impact + (t1 === t2 ? 12 : 17)) % 24));
+      const twoShot = Math.min(99, 78 + ((impact * 3) % 21));
+      if (t1 === t2) {
+        return { score: 13, impact, eyeFreq, twoShot, comment: `두 분 다 닮은꼴 ${FACE_TYPES[t1].label}이라 경계심이 빠르게 무너지는 '거울 관상'입니다. 투샷을 찍으면 남매·커플처럼 닮았다는 소리를 들을 확률이 매우 높아요.` };
+      }
+      const bestPairs = [['dog','cat'], ['fox','bear'], ['rabbit','deer'], ['dog','fox'], ['cat','bear']];
+      const isBest = bestPairs.some(p => (p[0]===t1 && p[1]===t2) || (p[1]===t1 && p[0]===t2));
+      if (isBest) {
+        return { score: 15, impact: Math.max(impact, 89), eyeFreq: Math.max(eyeFreq, 91), twoShot: Math.max(twoShot, 94), comment: `${FACE_TYPES[t1].label}과 ${FACE_TYPES[t2].label}은 대비 효과가 폭발하는 최상위 관상 시너지입니다. 서로의 시선을 3초 이상 마주쳤을 때 도파민 반응이 가장 강하게 올라오는 그림체예요.` };
+      }
+      return { score: 11, impact, eyeFreq, twoShot, comment: `${FACE_TYPES[t1].label}과 ${FACE_TYPES[t2].label}은 서로 다른 매력이 충돌하며 호기심을 자극하는 조합입니다. 무표정보다 웃는 표정에서 호감도가 급격히 상승해요.` };
+    }
+
+    function populateMbtiSelects() {
+      const mySel = document.getElementById('myMbti');
+      const crSel = document.getElementById('crushMbti');
+      MBTI_LIST.forEach(m => {
+        mySel.add(new Option(m, m));
+        crSel.add(new Option(m, m));
+      });
+      mySel.add(new Option('모름', 'unknown'));
+      crSel.add(new Option('모름', 'unknown'));
+      mySel.value = 'ENFP';
+      crSel.value = 'INTJ';
+    }
+
+    function getZodiac(dateStr) {
+      const d = new Date(dateStr);
+      const m = d.getMonth() + 1;
+      const day = d.getDate();
+      for (const z of ZODIACS) {
+        const [sm, sd] = z.start;
+        const [em, ed] = z.end;
+        if ((m === sm && day >= sd) || (m === em && day <= ed)) return z;
+      }
+      return ZODIACS[0];
+    }
+
+    function getSajuInfo(dateStr, timeVal) {
+      const base = new Date('1900-01-01');
+      const target = new Date(dateStr);
+      const diffDays = Math.floor((target - base) / 86400000);
+      const dayIdx = ((diffDays + 10) % 60 + 60) % 60;
+      const ganIdx = dayIdx % 10;
+      const jiIdx = dayIdx % 12;
+      const yearGan = ((target.getFullYear() - 4) % 10 + 10) % 10;
+      const monthGan = ((target.getFullYear() * 12 + target.getMonth()) % 10 + 10) % 10;
+
+      const counts = [0, 0, 0, 0, 0];
+      counts[CHEONGAN_EL[ganIdx]] += 2;
+      counts[CHEONGAN_EL[yearGan]] += 1;
+      counts[CHEONGAN_EL[monthGan]] += 1;
+      counts[(jiIdx + 1) % 5] += 1;
+      if (timeVal !== 'unknown') {
+        const tNum = parseInt(timeVal, 10);
+        counts[(tNum + ganIdx) % 5] += 1;
+      }
+      return { ilju: CHEONGAN[ganIdx] + JIJI[jiIdx], mainEl: CHEONGAN_EL[ganIdx], counts, hasTime: timeVal !== 'unknown' };
+    }
+
+    function calcMbtiScore(m1, m2) {
+      if (m1 === 'unknown' || m2 === 'unknown') return { score: 18, label: '유연한 호감형' };
+      let pts = 15;
+      if (m1[1] === m2[1]) pts += 5;
+      if (m1[0] !== m2[0]) pts += 2;
+      if (m1[2] !== m2[2]) pts += 2;
+      if (m1[3] !== m2[3]) pts += 1;
+      if (m1 === m2) pts = 20;
+      const idealPairs = [['ENFP','INTJ'],['ENFP','INFJ'],['ENTP','INFJ'],['ENTP','INTJ'],['INFP','ENFJ'],['ISFP','ESFJ'],['ISTJ','ESFP']];
+      if (idealPairs.some(p => (p[0]===m1 && p[1]===m2) || (p[1]===m1 && p[0]===m2))) pts = 24;
+      return { score: Math.min(25, pts), label: pts >= 22 ? '도파민 천생연분' : pts >= 18 ? '티키타카 조화' : '아슬아슬 밀당형' };
+    }
+
+    function calcNameScore(n1, n2) {
+      const a = (n1 || '나').trim();
+      const b = (n2 || '상대').trim();
+      let sum = 0;
+      for (const ch of (a + b)) sum += (ch.charCodeAt(0) % 13) + 2;
+      return Math.min(10, Math.max(6, Math.round(6 + (((sum * 7) % 100) / 100) * 4)));
+    }
+
+    function calcBloodScore(b1, b2) {
+      if (b1 === 'unknown' || b2 === 'unknown') return 6;
+      const matrix = {
+        'A-O': 10, 'O-A': 10, 'A-A': 8, 'B-O': 9, 'O-B': 9,
+        'AB-A': 8, 'A-AB': 8, 'O-O': 8, 'B-AB': 9, 'AB-B': 9,
+        'A-B': 6, 'B-A': 6, 'B-B': 7, 'O-AB': 7, 'AB-O': 7, 'AB-AB': 8
+      };
+      return matrix[`${b1}-${b2}`] || 7;
+    }
+
+    function calcZodiacScore(z1, z2) {
+      if (z1.el === z2.el) return 14;
+      const good = [['불','공기'],['공기','불'],['땅','물'],['물','땅']];
+      if (good.some(p => p[0]===z1.el && p[1]===z2.el)) return 15;
+      return 10;
+    }
+
+    function renderCharts(radarVals, waveLabels, waveVals) {
+      const rCtx = document.getElementById('radarChart').getContext('2d');
+      if (radarChartInst) radarChartInst.destroy();
+      radarChartInst = new Chart(rCtx, {
+        type: 'radar',
+        data: {
+          labels: ['도파민 끌림', '연락 텐션', '질투·소유욕', '화해 속도', '연인 전환율', '친구→연인'],
+          datasets: [{
+            label: '우리 케미 수치',
+            data: radarVals,
+            backgroundColor: 'rgba(0, 240, 255, 0.22)',
+            borderColor: '#00F0FF',
+            borderWidth: 2,
+            pointBackgroundColor: '#FF007A',
+            pointBorderColor: '#FFFFFF',
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { display: false, stepSize: 25 },
+              grid: { color: 'rgba(148, 163, 184, 0.2)' },
+              angleLines: { color: 'rgba(148, 163, 184, 0.2)' },
+              pointLabels: { color: '#E2E8F0', font: { size: 12, family: 'Noto Sans KR' } }
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      const wCtx = document.getElementById('waveChart').getContext('2d');
+      if (waveChartInst) waveChartInst.destroy();
+      waveChartInst = new Chart(wCtx, {
+        type: 'line',
+        data: {
+          labels: waveLabels,
+          datasets: [{
+            label: '고백·선톡 성공률(%)',
+            data: waveVals,
+            borderColor: '#FF007A',
+            backgroundColor: 'rgba(255, 0, 122, 0.16)',
+            fill: true,
+            tension: 0.38,
+            borderWidth: 2.5,
+            pointBackgroundColor: '#00F0FF',
+            pointBorderColor: '#07080F',
+            pointRadius: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              min: 40,
+              max: 100,
+              grid: { color: 'rgba(148, 163, 184, 0.15)' },
+              ticks: { color: '#94A3B8', font: { family: 'JetBrains Mono', size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#E2E8F0', font: { family: 'Noto Sans KR', size: 11 } }
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function runAnalysis() {
+      const myName = document.getElementById('myName').value.trim() || '나';
+      const crushName = document.getElementById('crushName').value.trim() || '짝사랑 상대';
+      const myBirth = document.getElementById('myBirth').value || '2008-05-14';
+      const crushBirth = document.getElementById('crushBirth').value || '2008-11-03';
+      const myTime = document.getElementById('myTime').value;
+      const crushTime = document.getElementById('crushTime').value;
+      const myMbti = document.getElementById('myMbti').value;
+      const crushMbti = document.getElementById('crushMbti').value;
+      const myBlood = document.getElementById('myBlood').value;
+      const crushBlood = document.getElementById('crushBlood').value;
+
+      const mySaju = getSajuInfo(myBirth, myTime);
+      const crSaju = getSajuInfo(crushBirth, crushTime);
+      const myZodiac = getZodiac(myBirth);
+      const crZodiac = getZodiac(crushBirth);
+
+      const myFaceKey = getActiveFaceType('my');
+      const crFaceKey = getActiveFaceType('crush');
+      const faceRes = calcFaceScore(myFaceKey, crFaceKey);
+
+      const combinedCounts = mySaju.counts.map((c, i) => c + crSaju.counts[i]);
+      let lackingEl = 0, minVal = 999;
+      combinedCounts.forEach((v, idx) => { if (v < minVal) { minVal = v; lackingEl = idx; } });
+
+      const mbtiRes = calcMbtiScore(myMbti, crushMbti);
+      const sajuDiff = Math.abs(mySaju.mainEl - crSaju.mainEl);
+      const sajuScore = (sajuDiff === 1 || sajuDiff === 4) ? 19 : (sajuDiff === 0 ? 16 : 14);
+      const zodiacScore = calcZodiacScore(myZodiac, crZodiac);
+      const nameScore = calcNameScore(myName, crushName);
+      const bloodScore = calcBloodScore(myBlood, crushBlood);
+
+      const today = new Date();
+      const todayStr = today.toISOString().split('T')[0];
+      const todaySaju = getSajuInfo(todayStr, 'unknown');
+      const dailyBonus = ((todaySaju.mainEl + mySaju.mainEl + crSaju.mainEl) % 5) + 1;
+      const totalScore = Math.min(99, mbtiRes.score + sajuScore + faceRes.score + zodiacScore + nameScore + bloodScore + dailyBonus);
+      const dateIndex = Math.min(98, Math.max(62, Math.round(totalScore * 0.85 + dailyBonus * 3.2)));
+
+      let myPower = 50;
+      if (myMbti.startsWith('E') && crushMbti.startsWith('I')) myPower += 12;
+      if (myMbti.startsWith('I') && crushMbti.startsWith('E')) myPower -= 10;
+      if (myMbti.includes('T') && crushMbti.includes('F')) myPower += 8;
+      if (myMbti.includes('F') && crushMbti.includes('T')) myPower -= 9;
+      myPower = Math.max(28, Math.min(74, myPower + ((mySaju.mainEl - crSaju.mainEl) * 2)));
+      const crushPower = 100 - myPower;
+
+      document.getElementById('powerLeftLabel').textContent = `${myName} ${myPower}%`;
+      document.getElementById('powerRightLabel').textContent = `${crushName} ${crushPower}%`;
+      document.getElementById('powerBarMe').style.width = `${myPower}%`;
+      document.getElementById('powerVerdict').textContent = myPower >= 55
+        ? `내가 분위기를 주도하는 구도! 먼저 가벼운 농담을 던지면 ${crushName}님이 자연스럽게 따라옵니다.`
+        : myPower <= 45
+        ? `${crushName}님에게 내가 더 흔들리는 구도! 답장 속도를 살짝 늦추고 여유를 보이면 주도권이 역전됩니다.`
+        : `팽팽한 50:50 텐션! 서로 눈치만 보다가 타이밍을 놓칠 수 있으니 작은 신호를 먼저 보내세요.`;
+
+      const ageLabelMap = { middle: '중학생 DEEP MODE', high: '고등학생 DEEP MODE', univ: '대학생 DEEP MODE' };
+      document.getElementById('resAgeBadge').textContent = ageLabelMap[currentAge];
+      document.getElementById('resTodayDate').textContent = `SCAN ${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}.${String(today.getDate()).padStart(2,'0')}`;
+      document.getElementById('resTotalScore').textContent = totalScore;
+      document.getElementById('scoreArc').style.strokeDashoffset = 326.7 - (326.7 * totalScore) / 100;
+
+      const tierTitle = totalScore >= 90 ? '도파민 과부하 · 자석 케미' : totalScore >= 80 ? '숨길 수 없는 썸 시그널' : '밀당이 필요한 아슬아슬 조합';
+      const stageLabel = totalScore >= 90 ? '썸 단계분석: 4단계 고백 직전 (확신 구간)' : totalScore >= 82 ? '썸 단계분석: 3단계 설렘 급상승기' : totalScore >= 74 ? '썸 단계분석: 2단계 시그널 탐색기' : '썸 단계분석: 1단계 호감 시작기';
+      document.getElementById('resStageBadge').textContent = stageLabel;
+      document.getElementById('resTitle').textContent = tierTitle;
+      document.getElementById('resSummary').textContent = `${myName}(${myMbti==='unknown'?'미정':myMbti}·${FACE_TYPES[myFaceKey].label}) × ${crushName}(${crushMbti==='unknown'?'미정':crushMbti}·${FACE_TYPES[crFaceKey].label}) 조합은 '${mbtiRes.label}' 데이터 패턴입니다. 부족한 ${ELEMENTS[lackingEl]} 기운을 보완하면 연애 전환 속도가 1.8배 빨라집니다.`;
+
+      document.getElementById('resPillars').innerHTML = `
+        <span class="font-mono-num px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">나: ${mySaju.ilju}일주 · ${myZodiac.name}</span>
+        <span class="font-mono-num px-2.5 py-1 rounded-md bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">상대: ${crSaju.ilju}일주 · ${crZodiac.name}</span>
+      `;
+
+      const factors = [
+        { name: 'MBTI', val: mbtiRes.score, max: 25 },
+        { name: '사주 오행', val: sajuScore, max: 20 },
+        { name: '관상 스캔', val: faceRes.score, max: 15 },
+        { name: '별자리', val: zodiacScore, max: 15 },
+        { name: '이름점', val: nameScore, max: 10 },
+        { name: '혈액형', val: bloodScore, max: 10 },
+        { name: '오늘 일진', val: dailyBonus, max: 5 }
+      ];
+      document.getElementById('breakdownGrid').innerHTML = factors.map(f => `
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
+          <div class="flex justify-between text-[11px] font-bold text-slate-300 mb-1">
+            <span>${f.name}</span><span class="font-mono-num text-cyan-300">${f.val}/${f.max}</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-500 rounded-full" style="width:${Math.round((f.val/f.max)*100)}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('resTodayIljin').textContent = `일진: ${todaySaju.ilju}일`;
+      document.getElementById('resDateIndex').textContent = `${dateIndex}%`;
+      document.getElementById('resDateLabel').textContent = dateIndex >= 85 ? '선톡·약속 골든타임' : '은근한 눈맞춤 추천';
+      document.getElementById('resDateBar').style.width = `${dateIndex}%`;
+      document.getElementById('resTimingTip').textContent = dateIndex >= 85
+        ? `오늘 두 사람의 일진 에너지가 정점에 도달했습니다. 망설이던 디엠·카톡이나 하교·공강 약속을 던지면 수락 확률이 극대화됩니다.`
+        : `직구 고백보다는 공통 관심사(음악·릴스·과제)를 핑계로 자연스럽게 1:1 대화 창을 여는 전략이 유리한 날입니다.`;
+
+      const dmSurvival = Math.min(97, Math.max(64, Math.round(totalScore * 0.92 + (myPower > 50 ? 4 : -2))));
+      const coupleProb = Math.min(94, Math.max(48, Math.round(totalScore * 0.84 + faceRes.score * 0.6)));
+      document.getElementById('resDmSurvival').textContent = `${dmSurvival}%`;
+      document.getElementById('resCoupleProb').textContent = `${coupleProb}%`;
+
+      const elData = ELEMENT_ASSETS[lackingEl];
+      document.getElementById('resDailyMission').textContent = `${elData.colors[0].name} 포인트를 챙기고, 행운의 숫자(${elData.num})가 걸린 시간에 먼저 가볍게 말을 걸어보세요!`;
+
+      const radarVals = [
+        Math.min(98, Math.round(faceRes.score * 4.5 + mbtiRes.score * 1.1)),
+        dmSurvival,
+        Math.min(95, 58 + (Math.abs(myPower - 50) * 1.3) + (bloodScore * 2)),
+        Math.min(96, 60 + sajuScore * 1.6),
+        coupleProb,
+        Math.min(97, 65 + zodiacScore * 1.8)
+      ];
+
+      const waveLabels = [];
+      const waveVals = [];
+      let peakVal = -1, peakLabel = '';
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(today.getTime() + i * 86400000);
+        const dStr = d.toISOString().split('T')[0];
+        const dSaju = getSajuInfo(dStr, 'unknown');
+        const lbl = i === 0 ? '오늘' : `${d.getMonth()+1}/${d.getDate()}`;
+        const wave = Math.min(98, Math.max(54, Math.round(totalScore * 0.8 + (((dSaju.mainEl * 3 + mySaju.mainEl + crSaju.mainEl + i * 2) % 7) * 3.8))));
+        waveLabels.push(lbl);
+        waveVals.push(wave);
+        if (wave > peakVal) { peakVal = wave; peakLabel = lbl; }
+      }
+      document.getElementById('resPeakDayLabel').textContent = `이번 주 최고 고백 골든데이: ${peakLabel} (${peakVal}%)`;
+      renderCharts(radarVals, waveLabels, waveVals);
+
+      document.getElementById('resFaceBadge').textContent = `FACE SCORE ${faceRes.score} / 15`;
+      document.getElementById('resMyFaceTag').textContent = FACE_TYPES[myFaceKey].label;
+      document.getElementById('resCrushFaceTag').textContent = FACE_TYPES[crFaceKey].label;
+      document.getElementById('resFaceComment').textContent = faceRes.comment;
+      document.getElementById('resFaceMetrics').innerHTML = `
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2">
+          <p class="text-[10px] text-slate-400">첫인상 임팩트</p>
+          <p class="font-mono-num text-sm font-extrabold text-cyan-400">${faceRes.impact}%</p>
+        </div>
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2">
+          <p class="text-[10px] text-slate-400">눈빛 주파수</p>
+          <p class="font-mono-num text-sm font-extrabold text-fuchsia-400">${faceRes.eyeFreq}%</p>
+        </div>
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2">
+          <p class="text-[10px] text-slate-400">투샷 그림체</p>
+          <p class="font-mono-num text-sm font-extrabold text-emerald-400">${faceRes.twoShot}%</p>
+        </div>
+      `;
+
+      const isTFConflict = (myMbti !== 'unknown' && crushMbti !== 'unknown' && myMbti[2] !== crushMbti[2]);
+      document.getElementById('resRiskLevel').textContent = isTFConflict ? '주의도 HIGH' : '주의도 MEDIUM';
+      document.getElementById('resRedFlagText').textContent = isTFConflict
+        ? `감정(F)과 논리(T)의 온도 차로 인해, 카톡 말투가 조금만 짧아져도 '나한테 식었나?' 오해가 폭발할 수 있는 구간입니다.`
+        : `서로 자존심이 은근히 세서, 먼저 연락을 기다리다가 3일 이상 연락이 끊기면 그대로 '아는 사이'로 굳어버릴 위험이 있습니다.`;
+      document.getElementById('resRedFlagFix').textContent = isTFConflict
+        ? `텍스트로 길게 따지기보다 이모티콘 하나를 섞어 온도를 낮추고, 직접 얼굴 보고 5분 대화하면 오해가 즉시 풀립니다.`
+        : `상대의 스토리나 상태메시지에 가벼운 리액션(불꽃/웃음)을 남기는 것만으로 어색한 침묵을 깨트릴 수 있습니다.`;
+
+      const isExtro = (myMbti.startsWith('E') || crushMbti.startsWith('E')) ? 'E' : 'I';
+      document.getElementById('resSpotTag').textContent = isExtro === 'E' ? '활발·텐션업' : '차분·대화집중';
+      document.getElementById('resDateSpots').innerHTML = DATE_SPOTS[currentAge][isExtro].map((spot, idx) => `
+        <li class="flex items-start gap-3 p-3 rounded-2xl bg-slate-950/75 border border-slate-800">
+          <span class="font-mono-num w-6 h-6 rounded-lg bg-cyan-400 text-slate-950 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx+1}</span>
+          <span class="text-sm font-medium text-slate-200">${spot}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('resOotdElement').textContent = `부족한 ${elData.name} 보완`;
+      document.getElementById('resColorSwatches').innerHTML = elData.colors.map(c => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl border border-slate-800 bg-slate-950/75">
+          <span class="w-10 h-10 rounded-xl border border-white/20 shrink-0" style="background-color: ${c.hex};"></span>
+          <div>
+            <p class="text-xs font-bold text-white">${c.name}</p>
+            <p class="font-mono-num text-[11px] text-slate-400">${c.hex}</p>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('resOotdTip').textContent = elData.ootd[currentAge];
+
+      document.getElementById('resLuckyNum').textContent = elData.num;
+      document.getElementById('resLuckyNumTip').textContent = elData.numTip;
+      document.getElementById('resLuckyDir').textContent = elData.dir;
+      document.getElementById('resLuckyDirTip').textContent = elData.dirTip;
+      document.getElementById('resLuckyScent').textContent = elData.scent;
+      document.getElementById('resLuckyScentTip').textContent = elData.scentTip;
+      document.getElementById('resLuckyFlower').textContent = elData.flower;
+      document.getElementById('resLuckyFlowerTip').textContent = elData.flowerTip;
+
+      lastResultData = {
+        myName, crushName, totalScore, tierTitle, stageLabel, dateIndex,
+        myPower, crushPower, peakLabel, peakVal, elData, myFaceKey, crFaceKey
+      };
+      updateStoryCard(myName, crushName, totalScore, tierTitle, elData, myFaceKey, crFaceKey);
+      fillDeepReport();
+    }
+
+    function updateStoryCard(myName, crushName, score, title, elData, myFaceKey, crFaceKey) {
+      const hideCrush = document.getElementById('toggleBlur').checked;
+      const displayCrush = hideCrush ? '비밀 썸남' : crushName;
+      document.getElementById('cardNames').textContent = `${myName} ♥ ${displayCrush}`;
+      document.getElementById('cardScore').textContent = `${score} PTS`;
+      document.getElementById('cardTagline').textContent = title;
+      document.getElementById('cardFacePill').textContent = `${FACE_TYPES[myFaceKey].label}×${FACE_TYPES[crFaceKey].label}`;
+      document.getElementById('cardColorPill').textContent = `OOTD: ${elData.colors[0].name}`;
+      document.getElementById('cardFlowerPill').textContent = `꽃: ${elData.flower}`;
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Core App Event Listeners
+    document.querySelectorAll('.age-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentAge = btn.dataset.age;
+        document.querySelectorAll('.age-tab').forEach(b => {
+          b.classList.remove('bg-cyan-400', 'text-slate-950', 'shadow-[0_0_14px_rgba(0,240,255,0.4)]');
+          b.classList.add('text-slate-400');
+        });
+        btn.classList.add('bg-cyan-400', 'text-slate-950', 'shadow-[0_0_14px_rgba(0,240,255,0.4)]');
+        btn.classList.remove('text-slate-400');
+        runAnalysis();
+      });
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        currentAge = p;
+        document.querySelectorAll('.age-tab').forEach(b => {
+          const active = b.dataset.age === p;
+          b.classList.toggle('bg-cyan-400', active);
+          b.classList.toggle('text-slate-950', active);
+          b.classList.toggle('shadow-[0_0_14px_rgba(0,240,255,0.4)]', active);
+          b.classList.toggle('text-slate-400', !active);
+        });
+        if (p === 'middle') {
+          document.getElementById('myName').value = '박서연';
+          document.getElementById('myBirth').value = '2012-03-22';
+          document.getElementById('myMbti').value = 'ISFP';
+          document.getElementById('myBlood').value = 'A';
+          document.getElementById('crushName').value = '정우진';
+          document.getElementById('crushBirth').value = '2012-08-15';
+          document.getElementById('crushMbti').value = 'ESFJ';
+          document.getElementById('crushBlood').value = 'O';
+        } else if (p === 'high') {
+          document.getElementById('myName').value = '김하늘';
+          document.getElementById('myBirth').value = '2008-05-14';
+          document.getElementById('myMbti').value = 'ENFP';
+          document.getElementById('myBlood').value = 'A';
+          document.getElementById('crushName').value = '이도윤';
+          document.getElementById('crushBirth').value = '2008-11-03';
+          document.getElementById('crushMbti').value = 'INTJ';
+          document.getElementById('crushBlood').value = 'O';
+        } else {
+          document.getElementById('myName').value = '최지우';
+          document.getElementById('myBirth').value = '2005-09-09';
+          document.getElementById('myMbti').value = 'INFJ';
+          document.getElementById('myBlood').value = 'B';
+          document.getElementById('crushName').value = '강민재';
+          document.getElementById('crushBirth').value = '2004-02-18';
+          document.getElementById('crushMbti').value = 'ENTP';
+          document.getElementById('crushBlood').value = 'AB';
+        }
+        runAnalysis();
+        showToast('심층 테스트 예시가 적용되었습니다!');
+      });
+    });
+
+    document.getElementById('btnSampleMyFace').addEventListener('click', () => {
+      drawSamplePhoto('my', false);
+      setTimeout(runAnalysis, 60);
+      showToast('내 샘플 사진이 적용되었습니다!');
+    });
+
+    document.getElementById('btnSampleCrushFace').addEventListener('click', () => {
+      drawSamplePhoto('crush', true);
+      setTimeout(runAnalysis, 60);
+      showToast('단체사진에서 얼굴을 클릭해 스캔해 보세요!');
+    });
+
+    document.getElementById('btnAnalyze').addEventListener('click', () => {
+      runAnalysis();
+      document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      document.getElementById('myName').value = '';
+      document.getElementById('crushName').value = '';
+      document.getElementById('myTime').value = 'unknown';
+      document.getElementById('crushTime').value = 'unknown';
+      showToast('입력란이 초기화되었습니다.');
+    });
+
+    document.getElementById('toggleBlur').addEventListener('change', () => {
+      const myName = document.getElementById('myName').value.trim() || '나';
+      const crushName = document.getElementById('crushName').value.trim() || '상대';
+      const hideCrush = document.getElementById('toggleBlur').checked;
+      document.getElementById('cardNames').textContent = `${myName} ♥ ${hideCrush ? '비밀 썸남' : crushName}`;
+    });
+
+    // High-Res 9:16 (1080x1920) Canvas 2D Story Card Generator
+    function generateStoryCardPng() {
+      if (!lastResultData) runAnalysis();
+      const d = lastResultData;
+      const hideCrush = document.getElementById('toggleBlur').checked;
+      const maskedCrush = hideCrush ? '비밀 썸남' : d.crushName;
+
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1920;
+      const ctx = c.getContext('2d');
+
+      // Deep Neon Void Background
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1920);
+      bg.addColorStop(0, '#07080F');
+      bg.addColorStop(0.45, '#171235');
+      bg.addColorStop(1, '#2D0722');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Subtle Neon Glow Orbs
+      const g1 = ctx.createRadialGradient(220, 280, 20, 220, 280, 420);
+      g1.addColorStop(0, 'rgba(0, 240, 255, 0.24)');
+      g1.addColorStop(1, 'rgba(0, 240, 255, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      const g2 = ctx.createRadialGradient(860, 1520, 20, 860, 1520, 460);
+      g2.addColorStop(0, 'rgba(255, 0, 122, 0.26)');
+      g2.addColorStop(1, 'rgba(255, 0, 122, 0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Outer Neon Frame
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.45)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(56, 56, 968, 1808, 48);
+      ctx.stroke();
+
+      // Header Brand
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#00F0FF';
+      ctx.font = '700 32px "JetBrains Mono", monospace';
+      ctx.fillText('SSUMNAM · NEON DEEP SCAN', 540, 150);
+
+      // Stage Pill
+      ctx.fillStyle = 'rgba(255, 0, 122, 0.22)';
+      ctx.beginPath();
+      ctx.roundRect(190, 185, 700, 68, 34);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 0, 122, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#FBCFE8';
+      ctx.font = '700 30px "Noto Sans KR", sans-serif';
+      ctx.fillText(d.stageLabel, 540, 230);
+
+      // Couple Names
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 62px "Noto Sans KR", sans-serif';
+      ctx.fillText(`${d.myName}  ♥  ${maskedCrush}`, 540, 355);
+
+      // Circular Cropped Faces
+      const drawCircleFace = (canvasId, cx, cy, r, borderColor, label) => {
+        const src = document.getElementById(canvasId);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        if (src) ctx.drawImage(src, cx - r, cy - r, r * 2, r * 2);
+        ctx.restore();
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = borderColor;
+        ctx.font = '700 28px "Noto Sans KR", sans-serif';
+        ctx.fillText(label, cx, cy + r + 42);
+      };
+      drawCircleFace('myFaceCrop', 370, 505, 86, '#00F0FF', FACE_TYPES[d.myFaceKey].label);
+      if (hideCrush) {
+        // Complete privacy mask for crush's face (no recognizable pixels)
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(710, 505, 86, 0, Math.PI * 2);
+        ctx.closePath();
+        const lockGrad = ctx.createLinearGradient(624, 419, 796, 591);
+        lockGrad.addColorStop(0, '#1E1B4B');
+        lockGrad.addColorStop(1, '#4C0519');
+        ctx.fillStyle = lockGrad;
+        ctx.fill();
+        ctx.strokeStyle = '#FF007A';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+        ctx.fillStyle = '#F472B6';
+        ctx.font = '800 72px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('?', 710, 522);
+        ctx.fillStyle = '#FDA4AF';
+        ctx.font = '700 20px "Noto Sans KR", sans-serif';
+        ctx.fillText('SECRET', 710, 558);
+        ctx.restore();
+        ctx.fillStyle = '#FF007A';
+        ctx.font = '700 28px "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(FACE_TYPES[d.crFaceKey].label + ' (비공개)', 710, 505 + 86 + 42);
+      } else {
+        drawCircleFace('crushFaceCrop', 710, 505, 86, '#FF007A', FACE_TYPES[d.crFaceKey].label);
+      }
+      ctx.fillStyle = '#F472B6';
+      ctx.font = '800 54px "JetBrains Mono", monospace';
+      ctx.fillText('×', 540, 522);
+
+      // Giant Score
+      const scoreGrad = ctx.createLinearGradient(300, 680, 780, 680);
+      scoreGrad.addColorStop(0, '#00F0FF');
+      scoreGrad.addColorStop(0.5, '#C084FC');
+      scoreGrad.addColorStop(1, '#FF007A');
+      ctx.fillStyle = scoreGrad;
+      ctx.font = '800 176px "JetBrains Mono", monospace';
+      ctx.fillText(`${d.totalScore}`, 540, 825);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '700 32px "JetBrains Mono", monospace';
+      ctx.fillText('/ 100 PTS', 540, 880);
+
+      // Tier Title
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 44px "Noto Sans KR", sans-serif';
+      ctx.fillText(d.tierTitle, 540, 965);
+
+      // 3 Telemetry Stat Boxes
+      const stats = [
+        { k: '오늘 데이트 지수', v: `${d.dateIndex}%`, color: '#FF007A' },
+        { k: '밀당 주도권', v: `나 ${d.myPower}%`, color: '#00F0FF' },
+        { k: '고백 골든데이', v: `${d.peakLabel} (${d.peakVal}%)`, color: '#34D399' }
+      ];
+      stats.forEach((st, i) => {
+        const bx = 104 + i * 296;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.beginPath();
+        ctx.roundRect(bx, 1030, 276, 165, 28);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '600 24px "Noto Sans KR", sans-serif';
+        ctx.fillText(st.k, bx + 138, 1085);
+        ctx.fillStyle = st.color;
+        ctx.font = '800 38px "JetBrains Mono", "Noto Sans KR", sans-serif';
+        ctx.fillText(st.v, bx + 138, 1152);
+      });
+
+      // Lucky Items Summary Box
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.beginPath();
+      ctx.roundRect(104, 1235, 872, 340, 32);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.3)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      const rows = [
+        ['OOTD 추천 컬러', `${d.elData.colors[0].name} · ${d.elData.colors[1].name}`],
+        ['행운의 숫자 · 방향', `${d.elData.num}  /  ${d.elData.dir}`],
+        ['행운의 향기 · 꽃', `${d.elData.scent}  /  ${d.elData.flower}`]
+      ];
+      rows.forEach((r, idx) => {
+        const ry = 1320 + idx * 96;
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '700 26px "Noto Sans KR", sans-serif';
+        ctx.fillText(r[0], 150, ry);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 32px "Noto Sans KR", sans-serif';
+        ctx.fillText(r[1], 430, ry);
+      });
+
+      // Footer CTA Watermark
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '700 34px "Noto Sans KR", sans-serif';
+      ctx.fillText('내썸남 몇점? 무료 썸 단계분석', 540, 1715);
+      ctx.fillStyle = '#00F0FF';
+      ctx.font = '800 44px "JetBrains Mono", monospace';
+      ctx.fillText('https://ssumnam.com', 540, 1785);
+
+      return c;
+    }
+
+    function openImageShareModal() {
+      const canvas = generateStoryCardPng();
+      lastCardDataUrl = canvas.toDataURL('image/png');
+      document.getElementById('generatedCardImg').src = lastCardDataUrl;
+      document.getElementById('imageShareModal').classList.remove('hidden');
+    }
+
+    function downloadPngFromDataUrl() {
+      if (!lastCardDataUrl) {
+        const canvas = generateStoryCardPng();
+        lastCardDataUrl = canvas.toDataURL('image/png');
+      }
+      const a = document.createElement('a');
+      a.href = lastCardDataUrl;
+      a.download = 'ssumnam-result-card.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('9:16 고화질 결과 이미지가 저장되었습니다!');
+    }
+
+    async function shareImageNatively() {
+      const canvas = generateStoryCardPng();
+      lastCardDataUrl = canvas.toDataURL('image/png');
+      const d = lastResultData;
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const file = new File([blob], 'ssumnam-result.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: '썸남 점수확인하기 | 내썸남 몇점?',
+            text: `우리 썸남 궁합 ${d.totalScore}점! (${d.stageLabel}) 👉 https://ssumnam.com`
+          });
+          showToast('공유 창이 열렸습니다!');
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+      // Fallback for PC or unsupported in-app browsers: show long-press save modal
+      openImageShareModal();
+      showToast('이미지를 저장하거나 꾹 눌러 카톡·인스타에 올려보세요!');
+    }
+
+    document.getElementById('btnShareImage').addEventListener('click', shareImageNatively);
+    document.getElementById('btnSaveCardImg').addEventListener('click', () => {
+      openImageShareModal();
+      downloadPngFromDataUrl();
+    });
+    document.getElementById('closeImageShareModal').addEventListener('click', () => {
+      document.getElementById('imageShareModal').classList.add('hidden');
+    });
+    document.getElementById('btnModalNativeShare').addEventListener('click', shareImageNatively);
+    document.getElementById('btnModalDownloadPng').addEventListener('click', downloadPngFromDataUrl);
+
+    document.getElementById('btnCopyShare').addEventListener('click', () => {
+      const names = document.getElementById('cardNames').textContent;
+      const score = document.getElementById('cardScore').textContent;
+      const title = document.getElementById('cardTagline').textContent;
+      const peak = document.getElementById('resPeakDayLabel').textContent;
+      const text = `[SSUMNAM NEON DEEP 스캔]\n${names} 👉 ${score} (${title})\n${peak}\nhttps://ssumnam.com
+#썸남 #짝사랑심층분석 #관상궁합`;
+      copyTextSafe(text, '네온 심층 요약 텍스트가 복사되었습니다!');
+    });
+
+    // MBTI Modal
+    document.getElementById('btnGuessMbti').addEventListener('click', () => {
+      document.getElementById('mbtiModal').classList.remove('hidden');
+    });
+    document.getElementById('closeMbtiModal').addEventListener('click', () => {
+      document.getElementById('mbtiModal').classList.add('hidden');
+    });
+    document.getElementById('applyMbtiGuess').addEventListener('click', () => {
+      const ei = document.querySelector('input[name="qEI"]:checked').value;
+      const tf = document.querySelector('input[name="qTF"]:checked').value;
+      const jp = document.querySelector('input[name="qJP"]:checked').value;
+      const guessed = `${ei}N${tf}${jp}`;
+      document.getElementById('crushMbti').value = guessed;
+      document.getElementById('mbtiModal').classList.add('hidden');
+      showToast(`상대방 추정 MBTI(${guessed}) 적용 완료!`);
+      runAnalysis();
+    });
+
+    function fillDeepReport() {
+      const box = document.getElementById('premiumUnlockedBox');
+      const crushName = document.getElementById('crushName').value.trim() || '상대방';
+      const crushMbti = document.getElementById('crushMbti').value;
+      const crFace = FACE_TYPES[getActiveFaceType('crush')].label;
+      const peak = document.getElementById('resPeakDayLabel').textContent;
+      box.innerHTML = `<p class="font-bold text-emerald-300 mb-1">심층 공략 스크립트</p><p>${crushName}님(${crushMbti === 'unknown' ? '추정 성향' : crushMbti} · ${crFace})은 겉으로 감정을 숨기지만, 1:1 질문에 가장 빠르게 반응합니다. <strong>${peak}</strong>에 맞춰 "혹시 이거 봤어? 너 생각나서 보냈어"처럼 가볍고 구체적인 선톡을 던지면 호감 시그널이 확실히 돌아옵니다!</p>`;
+      box.classList.remove('hidden');
+    }
+
+    // Policy Modal Handlers (AdSense Trust Compliance)
+    const POLICY_DOCS = {
+      about: {
+        title: '서비스 소개 (About SSUMNAM)',
+        html: '<p><strong>썸남(SSUMNAM NEON)</strong>은 중학생·고등학생·대학생이 친구나 짝사랑 상대와의 성향 차이를 쉽고 재미있게 이해할 수 있도록 제작된 무료 종합 궁합 웹 서비스입니다.</p><p>MBTI 16유형, 생년월일 기반 사주 오행(삼주), 서양 별자리 4원소, 한글 이름점, 혈액형, 얼굴 관상 인상 분류, 그리고 매일 변하는 일진 데이터를 결합해 직관적인 차트와 데이트 가이드를 제공합니다.</p>'
+      },
+      privacy: {
+        title: '개인정보처리방침 (Privacy Policy)',
+        html: '<p><strong>1. 개인정보의 수집 및 서버 저장 금지:</strong> 본 서비스는 별도의 회원가입 절차가 없으며, 사용자가 입력한 이름, 생년월일, MBTI, 혈액형 및 업로드한 얼굴 사진 파일은 어떠한 외부 서버나 데이터베이스에도 전송·저장되지 않습니다. 모든 연산은 사용자의 웹 브라우저 내에서 즉시 처리되며 페이지 종료 시 소멸합니다.</p><p><strong>2. Google 애드센스 및 제3자 광고 쿠키 안내:</strong> 본 웹사이트는 무료 운영을 위해 Google AdSense 등 제3자 광고 서비스를 이용할 수 있습니다. Google을 포함한 제3자 공급업체는 사용자의 본 웹사이트 또는 다른 웹사이트 이전 방문 기록을 기반으로 맞춤 광고를 게재하기 위해 쿠키를 사용할 수 있습니다. 사용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">Google 광고 설정</a>에서 맞춤 광고를 언제든지 해제할 수 있습니다.</p><p><strong>3. 아동·청소년 보호:</strong> 본 서비스는 만 14세 미만 아동의 개인정보를 서버에 수집·보관하지 않는 비회원 구조로 운영됩니다.</p><p><strong>연애 사주·2인 궁합(/saju/):</strong> 사주 계산에 입력하는 생년월일·출생 시각·성별·출생지도 브라우저 안에서만 계산되며 서버로 전송하거나 저장하지 않습니다. 자세한 내용은 <a href="/saju/privacy/" class="underline text-cyan-300">연애 사주 서비스 개인정보처리방침</a>을 참고하세요.</p>'
+      },
+      terms: {
+        title: '이용약관 및 면책조항 (Terms &amp; Disclaimer)',
+        html: '<p><strong>1. 콘텐츠 성격:</strong> 본 사이트에서 제공하는 궁합 점수, 사주·관상 해석, 데이트 추천 및 운세 파동 그래프는 전통 역학 및 성격 유형 이론을 바탕으로 재구성한 엔터테인먼트 및 자기이해 참고용 콘텐츠입니다.</p><p><strong>2. 면책조항:</strong> 결과 내용은 과학적·의학적·법률적 판단을 대체하지 않으며, 이용자가 결과를 참고해 내린 개인적 의사결정에 대해 운영자는 책임을 지지 않습니다.</p><p><strong>3. 저작권:</strong> 사이트 내 디자인, 알고리즘 구조 및 해설 문구의 무단 복제 및 상업적 재배포를 금합니다.</p>'
+      },
+      contact: {
+        title: '문의하기 (Contact)',
+        html: '<p>서비스 이용 중 오류 제보, 기능 개선 제안, 광고 및 제휴 문의는 아래 운영자 채널로 연락해 주시면 영업일 기준 2~3일 내에 답변해 드립니다.</p><p class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono-num text-cyan-300">운영팀 문의: jsmikecorp@gmail.com</p>'
+      }
+    };
+
+    document.querySelectorAll('.policy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const doc = POLICY_DOCS[btn.dataset.policy];
+        if (!doc) return;
+        document.getElementById('policyModalTitle').textContent = doc.title;
+        document.getElementById('policyModalBody').innerHTML = doc.html;
+        document.getElementById('policyModal').classList.remove('hidden');
+      });
+    });
+    document.getElementById('closePolicyModal').addEventListener('click', () => {
+      document.getElementById('policyModal').classList.add('hidden');
+    });
+    document.getElementById('btnPolicyOk').addEventListener('click', () => {
+      document.getElementById('policyModal').classList.add('hidden');
+    });
+
+    // Init
+    populateMbtiSelects();
+    bindFaceCanvas('my');
+    bindFaceCanvas('crush');
+    drawSamplePhoto('my', false);
+    drawSamplePhoto('crush', true);
+    setTimeout(runAnalysis, 90);
+  </script>
+</body>
+</html>
