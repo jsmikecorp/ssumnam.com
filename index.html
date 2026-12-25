@@ -19,6 +19,14 @@
   <meta property="og:title" content="썸남 테스트 | 내 썸 점수와 연애 테스트 무료 확인">
   <meta property="og:description" content="궁금한 썸 점수를 무료 썸남 테스트로 바로 확인하세요. 성향과 궁합을 바탕으로 연애 테스트 결과와 호감 단계를 쉽고 빠르게 알려 드립니다.">
   <meta property="og:url" content="https://ssumnam.com/">
+  <meta property="og:image" content="https://ssumnam.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="썸남 테스트 | 내 썸 점수와 연애 테스트 무료 확인">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="썸남 테스트 | 내 썸 점수와 연애 테스트 무료 확인">
+  <meta name="twitter:description" content="궁금한 썸 점수를 무료 썸남 테스트로 바로 확인하세요. 성향과 궁합을 바탕으로 연애 테스트 결과와 호감 단계를 쉽고 빠르게 알려 드립니다.">
+  <meta name="twitter:image" content="https://ssumnam.com/og-image.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -156,6 +164,11 @@
     .saju-home-banner--love .saju-home-banner__kicker{background:rgba(15,23,42,.45);color:#a5f3fc;border:1px solid rgba(165,243,252,.4)}
     .saju-home-banner--love .saju-home-banner__desc{color:#e0f2fe}
     .saju-home-banner--love .saju-home-banner__cta{background:#fff;color:#6d28d9}
+    .saju-home-banner--year{background:linear-gradient(135deg,#7f1d1d 0%,#9a3412 55%,#b45309 100%);color:#fff;border:2px solid rgba(252,165,165,.75);box-shadow:0 0 28px rgba(248,113,113,.25)}
+    .saju-home-banner--year:hover{filter:brightness(1.06)}
+    .saju-home-banner--year .saju-home-banner__kicker{background:rgba(15,23,42,.4);color:#fecaca;border:1px solid rgba(254,202,202,.4)}
+    .saju-home-banner--year .saju-home-banner__desc{color:#ffedd5}
+    .saju-home-banner--year .saju-home-banner__cta{background:#fff;color:#9f1239}
   </style>
   <link rel="alternate" type="application/rss+xml" title="썸남 (SSUMNAM) RSS" href="/rss.xml">
 </head>
@@ -207,6 +220,13 @@
       <strong class="saju-home-banner__title">내 연애운과 두 사람 궁합 보기</strong>
       <span class="saju-home-banner__desc">배우자궁과 도화살, 점수 없는 2인 궁합을 쉬운 말로 풀어 드려요. 재미·참고용입니다.</span>
       <span class="saju-home-banner__cta">연애 사주 보러 가기</span>
+    </a>
+
+    <a href="/saju/2027/" class="saju-home-banner saju-home-banner--year" aria-label="2027 정미년 신년운세·띠별 궁합 보기">
+      <span class="saju-home-banner__kicker">2027 정미년 · 붉은 양의 해</span>
+      <strong class="saju-home-banner__title">2027 정미년 신년운세·띠별 궁합 보기</strong>
+      <span class="saju-home-banner__desc">입춘 기준 띠, 돼지·토끼·양띠 날삼재, 말띠 오미합과 소띠 축미충을 점수 없이 확인하세요.</span>
+      <span class="saju-home-banner__cta">2027 신년운세 보기</span>
     </a>
 
     <!-- Input Console -->
@@ -632,7 +652,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div class="lg:col-span-6 neon-panel rounded-3xl p-6 flex flex-col justify-between space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-white">인스타 스토리 네온 공유 카드</h3>
+            <h3 class="text-base font-extrabold text-white">SNS 스토리 네온 공유 카드</h3>
             <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer select-none">
               <input id="toggleBlur" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-400">
               상대 얼굴·이름 숨김 (짝사랑 보호)
@@ -651,7 +671,7 @@
           </div>
           <div class="space-y-2.5">
             <button id="btnShareImage" type="button" class="w-full py-3.5 rounded-xl neon-btn-primary text-slate-950 text-sm font-extrabold hover:brightness-110 transition">
-              카톡·인스타로 결과 이미지 바로 공유하기
+              카카오톡·링크로 결과 이미지 바로 공유하기
             </button>
             <div class="grid grid-cols-2 gap-2.5">
               <button id="btnSaveCardImg" type="button" class="py-2.5 px-3 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs sm:text-sm font-bold hover:bg-cyan-500/25 transition">
@@ -837,7 +857,7 @@
       <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 max-h-[56vh] flex items-center justify-center">
         <img id="generatedCardImg" alt="썸남 궁합 결과 카드" class="w-full h-auto max-h-[56vh] object-contain">
       </div>
-      <p class="text-center text-xs text-slate-300">카톡·인스타 인앱 브라우저에서는 위 이미지를 <strong>꾹 눌러 사진첩에 저장</strong>할 수 있어요.</p>
+      <p class="text-center text-xs text-slate-300">카카오톡·앱 인앱 브라우저에서는 위 이미지를 <strong>꾹 눌러 사진첩에 저장</strong>할 수 있어요.</p>
       <div class="grid grid-cols-2 gap-2.5">
         <button id="btnModalNativeShare" type="button" class="py-2.5 rounded-xl neon-btn-primary text-slate-950 font-extrabold text-xs">외부 앱으로 공유</button>
         <button id="btnModalDownloadPng" type="button" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-cyan-300 font-bold text-xs hover:bg-slate-700 transition">PNG 파일 저장</button>
@@ -905,7 +925,7 @@
         name: '화(火) · 열정과 표현',
         colors: [{ name: '로즈 코랄', hex: '#E11D48' }, { name: '웜 피치', hex: '#FB923C' }],
         ootd: { middle: '따뜻한 코랄빛 헤어핀이나 피치 톤 맨투맨으로 밝은 에너지를 줘보세요.', high: '버건디나 웜 레드 포인트 머플러·필통 같은 작은 소품이 시선을 끌어요.', univ: '로즈 브라운 니트나 따뜻한 살구빛 블러셔·상의로 생기를 더해보세요.' },
-        num: '2, 7', numTip: '오후 2시나 7시쯤 가벼운 릴스·짤 하나를 공유하며 말을 걸기 좋은 숫자예요.',
+        num: '2, 7', numTip: '오후 2시나 7시쯤 가벼운 짧은 영상·짤 하나를 공유하며 말을 걸기 좋은 숫자예요.',
         dir: '남쪽', dirTip: '남쪽 방향에 있는 분식집, 카페, 정문 쪽 동선에서 우연히 마주칠 확률이 높아요.',
         scent: '달콤한 피치·시트러스', scentTip: '자몽이나 복숭아처럼 톡 쏘고 상큼한 향이 상대의 기억에 오래 남아요.',
         flower: '라넌큘러스', flowerTip: '꽃말: "매력적인 그대" — 오늘 먼저 웃으며 인사하면 호감도가 급상승해요.'
@@ -1403,7 +1423,7 @@
       document.getElementById('resDateBar').style.width = `${dateIndex}%`;
       document.getElementById('resTimingTip').textContent = dateIndex >= 85
         ? `오늘 두 사람의 일진 에너지가 정점에 도달했습니다. 망설이던 디엠·카톡이나 하교·공강 약속을 던지면 수락 확률이 극대화됩니다.`
-        : `직구 고백보다는 공통 관심사(음악·릴스·과제)를 핑계로 자연스럽게 1:1 대화 창을 여는 전략이 유리한 날입니다.`;
+        : `직구 고백보다는 공통 관심사(음악·유머·과제)를 핑계로 자연스럽게 1:1 대화 창을 여는 전략이 유리한 날입니다.`;
 
       const dmSurvival = Math.min(97, Math.max(64, Math.round(totalScore * 0.92 + (myPower > 50 ? 4 : -2))));
       const coupleProb = Math.min(94, Math.max(48, Math.round(totalScore * 0.84 + faceRes.score * 0.6)));
@@ -1680,10 +1700,16 @@
       ctx.font = '700 30px "Noto Sans KR", sans-serif';
       ctx.fillText(d.stageLabel, 540, 230);
 
-      // Couple Names
+      // Couple Names — shrink long names so they stay inside the frame
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 62px "Noto Sans KR", sans-serif';
-      ctx.fillText(`${d.myName}  ♥  ${maskedCrush}`, 540, 355);
+      const nameLine = `${d.myName}  ♥  ${maskedCrush}`;
+      let nameSize = 62;
+      ctx.font = `800 ${nameSize}px "Noto Sans KR", sans-serif`;
+      while (nameSize > 34 && ctx.measureText(nameLine).width > 860) {
+        nameSize -= 2;
+        ctx.font = `800 ${nameSize}px "Noto Sans KR", sans-serif`;
+      }
+      ctx.fillText(nameLine, 540, 355);
 
       // Circular Cropped Faces
       const drawCircleFace = (canvasId, cx, cy, r, borderColor, label) => {
@@ -1750,10 +1776,33 @@
       ctx.font = '700 32px "JetBrains Mono", monospace';
       ctx.fillText('/ 100 PTS', 540, 880);
 
+      // Impact badge: score + chemistry / caution cue
+      const impact = d.totalScore >= 90
+        ? { text: '도파민 케미 높음', fill: 'rgba(255, 0, 122, 0.28)', stroke: 'rgba(255, 0, 122, 0.75)', color: '#FBCFE8' }
+        : d.totalScore >= 80
+          ? { text: '숨길 수 없는 썸 시그널', fill: 'rgba(0, 240, 255, 0.18)', stroke: 'rgba(0, 240, 255, 0.7)', color: '#A5F3FC' }
+          : { text: '밀당 주의 · 속도 조절 구간', fill: 'rgba(251, 191, 36, 0.18)', stroke: 'rgba(251, 191, 36, 0.75)', color: '#FDE68A' };
+      ctx.font = '800 34px "Noto Sans KR", sans-serif';
+      const impactW = Math.min(760, ctx.measureText(impact.text).width + 72);
+      ctx.fillStyle = impact.fill;
+      ctx.beginPath();
+      ctx.roundRect(540 - impactW / 2, 900, impactW, 62, 31);
+      ctx.fill();
+      ctx.strokeStyle = impact.stroke;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = impact.color;
+      ctx.fillText(impact.text, 540, 942);
+
       // Tier Title
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 44px "Noto Sans KR", sans-serif';
-      ctx.fillText(d.tierTitle, 540, 965);
+      ctx.font = '800 40px "Noto Sans KR", sans-serif';
+      let tierSize = 40;
+      while (tierSize > 28 && ctx.measureText(d.tierTitle).width > 860) {
+        tierSize -= 2;
+        ctx.font = `800 ${tierSize}px "Noto Sans KR", sans-serif`;
+      }
+      ctx.fillText(d.tierTitle, 540, 1005);
 
       // 3 Telemetry Stat Boxes
       const stats = [
@@ -1765,17 +1814,17 @@
         const bx = 104 + i * 296;
         ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
         ctx.beginPath();
-        ctx.roundRect(bx, 1030, 276, 165, 28);
+        ctx.roundRect(bx, 1048, 276, 150, 28);
         ctx.fill();
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.fillStyle = '#94A3B8';
         ctx.font = '600 24px "Noto Sans KR", sans-serif';
-        ctx.fillText(st.k, bx + 138, 1085);
+        ctx.fillText(st.k, bx + 138, 1096);
         ctx.fillStyle = st.color;
         ctx.font = '800 38px "JetBrains Mono", "Noto Sans KR", sans-serif';
-        ctx.fillText(st.v, bx + 138, 1152);
+        ctx.fillText(st.v, bx + 138, 1156);
       });
 
       // Lucky Items Summary Box
@@ -1805,12 +1854,19 @@
 
       // Footer CTA Watermark
       ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.beginPath();
+      ctx.roundRect(180, 1668, 720, 150, 36);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
       ctx.fillStyle = '#E2E8F0';
-      ctx.font = '700 34px "Noto Sans KR", sans-serif';
-      ctx.fillText('내썸남 몇점? 무료 썸 단계분석', 540, 1715);
+      ctx.font = '700 30px "Noto Sans KR", sans-serif';
+      ctx.fillText('내썸남 몇점? 무료 썸 단계분석', 540, 1722);
       ctx.fillStyle = '#00F0FF';
-      ctx.font = '800 44px "JetBrains Mono", monospace';
-      ctx.fillText('https://ssumnam.com', 540, 1785);
+      ctx.font = '800 52px "JetBrains Mono", monospace';
+      ctx.fillText('ssumnam.com', 540, 1786);
 
       return c;
     }
@@ -1857,7 +1913,7 @@
       }
       // Fallback for PC or unsupported in-app browsers: show long-press save modal
       openImageShareModal();
-      showToast('이미지를 저장하거나 꾹 눌러 카톡·인스타에 올려보세요!');
+      showToast('이미지를 저장하거나 꾹 눌러 카카오톡·SNS에 올려보세요!');
     }
 
     document.getElementById('btnShareImage').addEventListener('click', shareImageNatively);
