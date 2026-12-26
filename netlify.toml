@@ -1,0 +1,39 @@
+# Consolidate duplicate hosts and duplicate policy pages.
+# Host rules come first so the default Netlify subdomain never serves a copy.
+# force = true makes the redirect win even when a static file exists at the path.
+
+[[redirects]]
+  from = "https://fascinating-stroopwafel-923726.netlify.app/*"
+  to = "https://ssumnam.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://fascinating-stroopwafel-923726.netlify.app/*"
+  to = "https://ssumnam.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/saju/privacy"
+  to = "/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/saju/privacy/"
+  to = "/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/saju/terms"
+  to = "/terms/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/saju/terms/"
+  to = "/terms/"
+  status = 301
+  force = true
