@@ -46,6 +46,7 @@
     var h = C.warningsHtml(r) + C.metaLine(r);
     h += '<p class="lead" style="margin-top:8px">쉬운 말로 먼저 풀어 보았어요. 명식표와 도화살·배우자궁은 아래 ‘자세히 보기’에 모아 두었습니다.</p>';
     h += cards.html;
+    h += loveShareHtml();
     h += '<p class="disclaimer">연애 사주는 전통 명리의 해석을 소개하는 재미·참고용 정보입니다. 과학적으로 검증된 성격 진단이나 연애 결과의 예언이 아니며, 관계에 대한 판단과 책임은 본인에게 있습니다.</p>';
     h += '<details class="easy-more"><summary>자세히 보기 · 명식표, 배우자궁, 도화살</summary>';
     h += '<h3>내 사주 요약</h3>' + C.pillarGrid(r) + C.notesHtml(r);
@@ -66,8 +67,12 @@
     h += '<h3>오행으로 보는 대화 습관</h3><p>' + (max >= 3 ? EL_LOVE[top] : '오행이 비교적 고르게 퍼져 있어 상황에 맞춰 표현을 바꾸는 편이라고 봅니다.') + '</p>';
     h += '</details>';
     C.show(box, h);
+    lastLove = r;
+    var lb = C.$('loveInstaBtn');
+    if (lb) lb.addEventListener('click', shareLoveToInstagram);
   }
 
+  var INSTAGRAM_ICON = '<svg class="insta-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg>';
   var lastShare = null;
   function label(name, dflt) { name = (name || '').trim(); return name ? name : dflt; }
   function renderGh(form, box) {
@@ -90,13 +95,69 @@
     h += '<h3>오행 보완</h3><p>' + (comp.length ? comp.join(', ') + '.' : '한쪽에 없는 오행을 상대가 크게 채워 주는 구조는 뚜렷하지 않습니다.') + '</p>';
     h += '<p class="disclaimer">점수는 매기지 않습니다. 일간·일지 관계는 궁합을 보는 여러 방법 중 일부이며 두 사람의 관계를 결정하지 않습니다. 대화 소재로 가볍게 보세요.</p>';
     // 공유 문구 (프라이버시 안심 공유: 이름·생일 가림)
-    h += '<div class="share"><label class="inline"><input type="checkbox" id="privShare" checked>프라이버시 안심 공유 (상대 이름·생일 가리기)</label><label for="shareText">공유될 문구 미리 보기</label><textarea id="shareText" readonly></textarea><div class="actions"><button type="button" class="btn" id="shareBtn">공유하기</button><button type="button" class="btn ghost" id="copyBtn">링크 복사</button></div><p class="share-status" id="shareStatus" role="status"></p><p class="small">공유 문구는 이 브라우저에서 만들어 공유 앱으로 넘기며, 입력한 생년월일과 이름은 서버로 보내지 않습니다. 링크에는 입력값이 담기지 않습니다.</p></div>';
+    h += '<div class="share"><label class="inline"><input type="checkbox" id="privShare" checked>프라이버시 안심 공유 (상대 이름·생일 가리기)</label><label for="shareText">공유될 문구 미리 보기</label><textarea id="shareText" readonly></textarea><div class="actions"><button type="button" class="btn" id="shareBtn">공유하기</button><button type="button" class="btn insta-btn" id="instaShareBtn"><svg class="insta-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg><span>인스타 공유</span></button><button type="button" class="btn ghost" id="copyBtn">링크 복사</button></div><p class="share-status" id="shareStatus" role="status"></p><p class="small">공유 문구는 이 브라우저에서 만들어 공유 앱으로 넘기며, 입력한 생년월일과 이름은 서버로 보내지 않습니다. 링크에는 입력값이 담기지 않습니다.</p></div>';
     C.show(box, h);
     lastShare = { A: A, B: B, names: names, infos: infos, rel: rel, brel: brel };
     updateShareText();
     C.$('privShare').addEventListener('change', updateShareText);
     C.$('shareBtn').addEventListener('click', doShare);
     C.$('copyBtn').addEventListener('click', function () { copyText(location.origin + '/saju/', '링크를 복사했어요.'); });
+    C.$('instaShareBtn').addEventListener('click', shareGhToInstagram);
+  }
+
+  function shareGhToInstagram() {
+    var s = lastShare, st = C.$('shareStatus');
+    if (!s || !window.SsumStoryShare) { if (st) st.textContent = '결과를 먼저 확인해 주세요.'; return; }
+    var priv = C.$('privShare').checked;
+    var ad = s.A.pillars.day, bd = s.B.pillars.day;
+    var nA = priv ? '나' : label(s.names[0], '나'), nB = priv ? '상대' : label(s.names[1], '상대');
+    var lines = [
+      '일간 관계: ' + REL[s.rel.code][0],
+      '일지 관계: ' + (s.brel === 'harmony' ? '육합' : s.brel === 'clash' ? '충' : '특이사항 없음')
+    ];
+    if (s.rel.combo) lines.splice(1, 0, '천간합 끌림 있음');
+    if (!priv) lines.push('생일: ' + ymd(s.infos[0]) + ' / ' + ymd(s.infos[1]));
+    var spec = {
+      kicker: 'SSUMNAM · 사주 일간 궁합',
+      title: nA + ' × ' + nB,
+      subtitle: ad.ko + '일주 × ' + bd.ko + '일주',
+      highlight: REL[s.rel.code][0],
+      lines: lines,
+      note: '재미·참고용 · 점수 없는 풀이',
+      footer: 'ssumnam.com/saju/',
+      theme: 'mint'
+    };
+    window.SsumStoryShare.shareToInstagram({
+      spec: spec, filename: 'ssumnam-saju-story.png', title: '사주 일간 궁합',
+      text: C.$('shareText').value + '\nhttps://ssumnam.com/saju/', url: 'https://ssumnam.com/saju/',
+      notify: function (m) { if (st) st.textContent = m; }
+    });
+  }
+
+  var lastLove = null;
+  function loveShareHtml() {
+    return '<div class="share love-share"><div class="actions"><button type="button" class="btn insta-btn" id="loveInstaBtn">' + INSTAGRAM_ICON + '<span>인스타 공유</span></button></div><p class="share-status" id="loveShareStatus" role="status"></p><p class="small">9:16 스토리 카드에는 일주와 연애 스타일 요약만 담고, 생년월일은 넣지 않습니다.</p></div>';
+  }
+  function shareLoveToInstagram() {
+    var st = C.$('loveShareStatus');
+    if (!lastLove || !window.SsumStoryShare) { if (st) st.textContent = '결과를 먼저 확인해 주세요.'; return; }
+    var r = lastLove, dp = r.pillars.day, dt = LOVE[E.STEM[dp.stem]];
+    var d = E.dohwa(r), any = d.some(function (x) { return x.at.length; });
+    window.SsumStoryShare.shareToInstagram({
+      spec: {
+        kicker: 'SSUMNAM · 내 연애운·도화살',
+        title: dp.ko + '일주',
+        subtitle: '연애 스타일 · ' + dt[0],
+        highlight: any ? '도화살 있음' : '도화살 두드러지지 않음',
+        lines: [dt[1], '연애에서 챙길 점: ' + dt[2]],
+        note: '재미·참고용 · 점수 없는 풀이',
+        footer: 'ssumnam.com/saju/',
+        theme: 'mint'
+      },
+      filename: 'ssumnam-saju-story.png', title: '내 연애운·도화살',
+      text: '내 연애 스타일 · ' + dt[0] + ' 👉 https://ssumnam.com/saju/', url: 'https://ssumnam.com/saju/',
+      notify: function (m) { if (st) st.textContent = m; }
+    });
   }
   function ymd(o) { return o.y + '.' + o.m + '.' + o.d; }
   function updateShareText() {

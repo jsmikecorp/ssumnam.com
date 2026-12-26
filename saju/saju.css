@@ -158,3 +158,27 @@ details.easy-more>summary{cursor:pointer;font-weight:700;font-size:14.5px}
   .p-char .hz{font-size:22px}
   .grid3{grid-template-columns:1fr 1fr 1fr}
 }
+
+/* 2026-12-27 compact layout + instagram share */
+.insta-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:linear-gradient(90deg,#f58529 0%,#dd2a7b 50%,#8134af 100%);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.insta-btn:hover{opacity:.94;color:#fff}
+.insta-btn .insta-ico{flex:none}
+.btn,.tab,.prompt-chip{min-height:44px}
+.site-nav a{display:inline-flex;align-items:center;min-height:40px}
+.hero-box{padding:12px 0 2px}
+.hero-box .lead{margin:6px 0 8px}
+.prompt-box{padding:14px 16px;margin:12px 0 12px}
+.prompt-head span{display:none}
+@media (min-width:640px){.prompt-head span{display:inline}}
+details.fold-guide{padding:0;overflow:hidden}
+details.fold-guide>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:14px 18px;font-size:15px;font-weight:800;cursor:pointer}
+details.fold-guide>summary::-webkit-details-marker{display:none}
+details.fold-guide>summary::after{content:'+';color:var(--brand);font-size:20px;font-weight:700;flex:none}
+details.fold-guide[open]>summary::after{content:'−'}
+.fold-guide__body{padding:0 14px 6px}
+.fold-guide__body .card{margin:12px 0;box-shadow:none}
+details.hero-origin{margin:12px 0 0;font-size:14px;color:var(--muted)}
+details.hero-origin>summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:40px;display:flex;align-items:center}
+.slim-banner--after{margin:16px 0 4px}
+.love-share .actions{margin-top:0}
+@media (max-width:480px){.next-links{grid-template-columns:1fr;gap:8px}.next-links a{padding:11px 14px;min-height:44px;display:flex;align-items:center}.card{padding:18px 16px}}
