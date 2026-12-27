@@ -118,7 +118,7 @@
     if (s.rel.combo) lines.splice(1, 0, '천간합 끌림 있음');
     if (!priv) lines.push('생일: ' + ymd(s.infos[0]) + ' / ' + ymd(s.infos[1]));
     var spec = {
-      kicker: 'SSUMNAM · 사주 일간 궁합',
+      kicker: '썸남닷컴 · 사주 일간 궁합',
       title: nA + ' × ' + nB,
       subtitle: ad.ko + '일주 × ' + bd.ko + '일주',
       highlight: REL[s.rel.code][0],
@@ -145,7 +145,7 @@
     var d = E.dohwa(r), any = d.some(function (x) { return x.at.length; });
     window.SsumStoryShare.shareToInstagram({
       spec: {
-        kicker: 'SSUMNAM · 내 연애운·도화살',
+        kicker: '썸남닷컴 · 내 연애운·도화살',
         title: dp.ko + '일주',
         subtitle: '연애 스타일 · ' + dt[0],
         highlight: any ? '도화살 있음' : '도화살 두드러지지 않음',

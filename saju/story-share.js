@@ -54,7 +54,7 @@
     var accent = rose ? '#fecaca' : '#5eead4';
     ctx.fillStyle = accent;
     ctx.font = '800 36px ' + FONT;
-    ctx.fillText(spec.kicker || 'SSUMNAM', W / 2, 250);
+    ctx.fillText(spec.kicker || '썸남닷컴', W / 2, 250);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = '800 76px ' + FONT;
@@ -108,8 +108,8 @@
       ctx.fillText(spec.note, W / 2, 1640);
     }
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 50px ' + FONT;
-    ctx.fillText(spec.footer || 'ssumnam.com', W / 2, 1740);
+    ctx.font = '800 42px ' + FONT;
+    ctx.fillText("네이버에 '썸남닷컴' 검색 · ssumnam.com", W / 2, 1740);
     return c;
   }
 
