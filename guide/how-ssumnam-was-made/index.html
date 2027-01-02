@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#ff5a8c">
+
+  <title>썸남 테스트 만든 이유, 아빠가 만든 궁합 테스트 | 썸남닷컴</title>
+  <meta name="description" content="중학생 딸의 '썸남' 한마디로 코딩 모르는 아빠가 이름 획수·관상·사주 궁합을 모아 만든 썸 테스트 이야기와 재밌게 쓰는 법.">
+  <link rel="canonical" href="https://ssumnam.com/guide/how-ssumnam-was-made/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="썸남닷컴">
+  <meta property="og:title" content="썸남 테스트 만든 이유, 아빠가 만든 궁합 테스트 | 썸남닷컴">
+  <meta property="og:description" content="중학생 딸의 '썸남' 한마디로 코딩 모르는 아빠가 이름 획수·관상·사주 궁합을 모아 만든 썸 테스트 이야기와 재밌게 쓰는 법.">
+  <meta property="article:published_time" content="2027-01-02">
+  <meta property="article:modified_time" content="2027-01-02">
+  <meta property="og:url" content="https://ssumnam.com/guide/how-ssumnam-was-made/">
+  <meta property="og:image" content="https://ssumnam.com/guide/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="썸남 테스트 만든 이유, 아빠가 만든 궁합 테스트 | 썸남닷컴">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ssumnam.com/guide/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "썸남 테스트는 어떻게 만들어졌을까? 아빠가 딸 때문에 만든 궁합 테스트",
+      "description": "중학생 딸의 '썸남' 한마디로 코딩 모르는 아빠가 이름 획수·관상·사주 궁합을 모아 만든 썸 테스트 이야기와 재밌게 쓰는 법.",
+      "inLanguage": "ko",
+      "datePublished": "2027-01-02",
+      "dateModified": "2027-01-02",
+      "author": {
+        "@type": "Organization",
+        "name": "썸남닷컴",
+        "url": "https://ssumnam.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "썸남닷컴",
+        "url": "https://ssumnam.com/"
+      },
+      "mainEntityOfPage": "https://ssumnam.com/guide/how-ssumnam-was-made/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ssumnam.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "연애 가이드",
+          "item": "https://ssumnam.com/guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "썸남 테스트 만든 이유",
+          "item": "https://ssumnam.com/guide/how-ssumnam-was-made/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+  <meta name="google-adsense-account" content="ca-pub-6148439325789983">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6148439325789983" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #07080F;
+      --bg-panel: rgba(15, 18, 32, 0.92);
+      --border: rgba(148, 163, 184, 0.18);
+      --neon-cyan: #00F0FF;
+      --neon-pink: #FF5A8C;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background: radial-gradient(circle at top center, rgba(168, 85, 247, 0.14), transparent 52%), var(--bg-void);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color: var(--neon-cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 8, 15, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .head-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; color: #fff; letter-spacing: -0.02em; }
+    .brand span { color: var(--neon-pink); }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.875rem; font-weight: 600; }
+    nav a { color: #CBD5E1; }
+    nav a:hover { color: var(--neon-cyan); text-decoration: none; }
+    main { padding: 32px 0 56px; }
+    .crumb { font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; }
+    h1 { font-size: 1.75rem; line-height: 1.35; margin: 0 0 10px; color: #fff; }
+    .lead { color: var(--muted); font-size: 0.96rem; margin: 0 0 24px; }
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
+    }
+    .card h2 { font-size: 1.15rem; color: var(--neon-cyan); margin: 24px 0 10px; }
+    .card h2:first-child { margin-top: 0; }
+    .card h3 { font-size: 1rem; color: #fff; margin: 18px 0 6px; }
+    .card p { margin: 0 0 12px; color: #CBD5E1; font-size: 0.95rem; }
+    .card ul, .card ol { margin: 0 0 14px; padding-left: 20px; color: #CBD5E1; font-size: 0.95rem; }
+    .card li { margin-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .guide-link {
+      display: block;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: border-color 0.2s;
+    }
+    .guide-link:hover { border-color: var(--neon-cyan); text-decoration: none; }
+    .guide-link strong { display: block; color: #fff; font-size: 1rem; margin-bottom: 6px; }
+    .guide-link span { display: block; color: var(--muted); font-size: 0.86rem; line-height: 1.55; }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(255, 90, 140, 0.16), rgba(0, 240, 255, 0.12));
+      border: 1px solid rgba(255, 90, 140, 0.35);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--neon-pink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 12px;
+    }
+    .cta-btn:hover { opacity: 0.92; text-decoration: none; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 10px; font-weight: 600; }
+    .foot-links a { color: #CBD5E1; }
+
+    .summary-box { background: rgba(0,240,255,0.08); border: 1px solid rgba(0,240,255,0.35); border-radius: 16px; padding: 16px 18px; margin: 0 0 14px; }
+    .summary-box strong { color: #fff; display: block; margin-bottom: 6px; }
+    .summary-box ol { margin: 0; }
+    .meta-date { font-size: 0.82rem !important; color: var(--muted) !important; }
+    .answer { color: #fff !important; font-weight: 600; }
+    .chat { background: rgba(15,23,42,0.72); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin: 0 0 12px; }
+    .chat p { margin: 0 0 8px; padding: 8px 12px; border-radius: 14px; max-width: 85%; font-size: 0.9rem; }
+    .chat .me { background: rgba(255,90,140,0.22); margin-left: auto; }
+    .chat .you { background: rgba(148,163,184,0.18); }
+    .checklist { list-style: none; padding-left: 4px !important; }
+    .if-then { padding-left: 1.2rem; }
+    figure.shot { margin: 16px 0; }
+    figure.shot img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 14px; }
+    figure.shot figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.cmp th, table.cmp td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    table.cmp th { color: #fff; background: rgba(15,23,42,0.72); }
+    @media (max-width: 820px) {
+      .wrap.head-inner { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+
+  <link rel="alternate" type="application/rss+xml" title="썸남닷컴 RSS" href="https://ssumnam.com/rss.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "썸남 테스트 결과는 과학적으로 정확한 궁합인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이름, 생년월일, MBTI, 사진 색상 같은 입력값을 사이트의 자체 규칙으로 계산한 재미·참고용 결과입니다. 상대의 마음을 확정하는 판정이 아니니 실제 대화와 함께 가볍게 보세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "썸남 테스트는 AI가 얼굴을 인식해서 관상을 보나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 사진을 올리면 사진의 색상 값으로 인상 유형을 자동 선택하는 방식이며, AI 얼굴 인식이 아닙니다. 유형은 직접 골라서 바꿀 수도 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 이름이나 사진이 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 회원가입 없이 쓸 수 있고, 입력한 이름·생년월일과 올린 사진은 사용자 기기 브라우저 안에서만 처리됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이름 궁합 획수는 어떻게 세나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "어릴 때는 보통 한글 자음과 모음을 획으로 나누어 두 사람 이름의 획수를 번갈아 더한 뒤 남는 수를 궁합 점수로 읽었습니다. 놀이 방식이라 세는 법이 조금씩 다를 수 있고, 결과를 진지하게 받아들일 필요는 없습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header>
+    <div class="wrap head-inner">
+      <a class="brand" href="/">썸남닷컴</a>
+      <nav aria-label="주요 메뉴">
+        <a href="/">썸남 테스트</a>
+        <a href="/guide/">연애 가이드</a>
+        <a href="/saju/">연애 사주</a>
+        <a href="/about/">서비스 소개</a>
+        <a href="/contact/">문의</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+<p class="crumb"><a href="/">홈</a> &gt; <a href="/guide/">연애 가이드</a> &gt; 썸남 테스트 만든 이유</p>
+<h1>썸남 테스트는 어떻게 만들어졌을까? 아빠가 딸 때문에 만든 궁합 테스트</h1>
+<div class="summary-box" aria-label="3줄 핵심 요약">
+<strong>3줄 핵심 요약</strong>
+<ol>
+<li>썸남 테스트는 중학생 딸이 사춘기에 쓰기 시작한 '썸남', '짝남'이라는 말에서 시작됐습니다.</li>
+<li>어릴 때 친구들과 하던 이름 획수 궁합, 관상, 사주 궁합 중 점수화할 수 있는 부분부터 하나씩 테스트로 만들었습니다.</li>
+<li>코딩을 모르는 아빠가 AI 도구에 원하는 기능을 글로 적어 만든 놀이입니다. 결과는 재미로 보고, 친구들과 웃으며 나눠 보세요.</li>
+</ol>
+</div>
+<p class="meta-date">작성일 <time datetime="2027-01-02">2027-01-02</time> · 수정일 <time datetime="2027-01-02">2027-01-02</time> · 글쓴이 썸남닷컴 운영자</p>
+<article class="card">
+<p>내가 직접 만들어 보니, 썸 테스트는 거창한 기획보다 일상 속 한마디에서 시작되더라고요.</p>
+<p>이 테스트를 만들게 된 계기는 중학생 딸이 사춘기가 되면서 썸남, 짝남이라는 단어를 쓰기 시작하면서부터입니다. 그 말을 듣는 순간, 제가 사춘기 때 친구들과 해 보았던 여러 가지 궁합 테스트가 떠올랐어요.</p>
+
+<h2>어릴 때 하던 궁합 테스트, 기억나세요?</h2>
+<p class="answer">이름 글자 획수를 세어 궁합 점수를 매기던 것, 관상으로 보는 것, 생년월일 사주로 궁합을 보는 것이 대표적이었습니다.</p>
+<p>그때는 종이에 적어 가며 웃고 떠들던 놀이였는데, 이제는 이런 것도 앱으로 만들 수 있는 시대가 됐죠.</p>
+<p>'만들어 보면 애들이 재밌어 하겠다'는 생각 하나로 시작했습니다. 떠오르는 아이디어 중에서 점수화할 수 있는 부분부터 하나씩 테스트로 구현해 나갔어요. 지금 썸남 테스트의 여러 축 분석도 그렇게 하나씩 쌓인 결과입니다.</p>
+<figure class="shot">
+<img src="/guide/how-ssumnam-was-made/ssumnam-home-screenshot.webp" alt="썸남닷컴 첫 화면: '내썸남 몇점? 짝남·짝녀 썸 점수확인하기 &amp; 썸 단계분석' 제목과 무료·로그인 없음 안내" width="940" height="492" loading="lazy" decoding="async">
+<figcaption>썸남닷컴 첫 화면. 사진·MBTI·사주·별자리로 썸 점수와 썸 단계를 확인하는 무료 테스트입니다.</figcaption>
+</figure>
+
+<h2>어릴 때 놀이와 지금의 썸남 테스트는 어떻게 이어지나요?</h2>
+<p class="answer">어릴 때 하던 놀이의 재료를 입력값으로 바꾸고, 결과를 점수와 단계로 보여 주도록 옮겼습니다. 다만 결과는 어디까지나 재미로 보는 참고용입니다.</p>
+<div class="table-wrap">
+<table class="cmp">
+<thead><tr><th>어릴 때 하던 놀이</th><th>썸남 테스트에서의 모습</th></tr></thead>
+<tbody>
+<tr><td>이름 글자 획수를 세어 궁합 점수 매기기</td><td>두 사람의 이름을 입력하면 이름점 축으로 계산에 반영</td></tr>
+<tr><td>얼굴을 보고 관상으로 궁합 보기</td><td>사진을 올리거나 인상 유형(강아지상, 고양이상 등)을 직접 선택. 자동 선택은 사진 색상 값 기준</td></tr>
+<tr><td>생년월일 사주로 궁합 보기</td><td>생년월일과 MBTI·별자리 등을 함께 넣어 썸 점수와 썸 단계로 표시</td></tr>
+</tbody>
+</table>
+</div>
+<p>사진으로 인상 유형을 자동 선택할 때는 AI가 얼굴을 인식하는 것이 아니라, 사진의 색상 값으로 유형을 고릅니다. 마음에 들지 않으면 직접 다른 유형을 골라도 됩니다.</p>
+
+<h2>코딩을 몰라도 만들 수 있었던 이유는 무엇인가요?</h2>
+<p class="answer">원하는 기능과 결과물을 글로 차근차근 적어 주는 AI 도구 덕분에, 프롬프트 형식을 몰라도 웹앱을 만들 수 있었습니다.</p>
+<p>솔직히 저는 코딩의 코자도 모르는 경영학도입니다. 처음 사용한 도구는 Grok이었는데, 원하는 기능과 결과물을 글로 차근차근 적기만 하면 바로 웹앱이 만들어지더라고요. 프롬프트를 형식에 맞춰 적는 법을 몰라도, 그냥 글로 설명하면 됐습니다.</p>
+<p>그래서 이 테스트는 개발자용 도구가 아니라, '썸남이 생겼다'는 딸의 한마디에 아빠가 만든 놀이에 가깝습니다. 점수가 높게 나와도, 낮게 나와도 너무 진지하게 받아들이지 마세요. 친구들과 결과 화면을 공유하며 웃는 게 이 테스트의 진짜 용도니까요.</p>
+
+<h2>썸 테스트를 재밌게 쓰는 법은 무엇인가요?</h2>
+<p class="answer">결과를 정답처럼 따지기보다, 친구들과 함께 보고 대화 소재로 쓰는 것이 가장 재밌습니다.</p>
+<ul>
+<li>친구들과 같은 날 각자 해 보고 결과를 비교하며 웃어 보세요.</li>
+<li>결과를 공유할 때는 상대 얼굴과 이름을 숨기는 기능을 켜고, 상대가 싫어하면 올리지 마세요.</li>
+<li>점수가 낮게 나왔다면 "우리 대화 스타일이 다르대"처럼 이야기 소재로만 쓰세요.</li>
+<li>결과가 궁금한 친구에게는 테스트 링크만 보내고, 대신 입력해 주겠다고 상대 정보를 캐묻지 마세요.</li>
+</ul>
+<ul class="if-then">
+<li><strong>If</strong> 점수가 높게 나와서 바로 고백하고 싶다면 → <strong>Then</strong> 점수보다 상대가 먼저 연락하는지, 약속을 먼저 제안하는지 같은 실제 신호를 먼저 보세요. <a href="/guide/ssum-signals/">짝남·짝녀 호감 신호 가이드</a>가 도움이 됩니다.</li>
+<li><strong>If</strong> 점수가 낮게 나와서 속상하다면 → <strong>Then</strong> 결과는 입력값으로 계산한 놀이라는 점을 떠올리고, 하루 기분까지 맡기지 마세요.</li>
+<li><strong>If</strong> 같은 상대인데 결과가 전과 다르게 나왔다면 → <strong>Then</strong> 입력한 유형이나 날짜가 달라졌는지 확인하고, 재미로만 비교하세요.</li>
+<li><strong>If</strong> 친구가 결과를 캡처해 단체방에 올리려 한다면 → <strong>Then</strong> 상대가 괜찮은지 먼저 물어보고, 이름과 사진을 가린 화면만 공유하세요.</li>
+</ul>
+
+<h2>테스트 전에 확인할 체크리스트</h2>
+<ul class="checklist">
+<li>☐ 결과를 재미와 대화 소재로 볼 준비가 됐다.</li>
+<li>☐ 상대 이름이나 사진을 넣을 때, 상대가 싫어할 만한 공유는 하지 않기로 했다.</li>
+<li>☐ 점수보다 실제 대화와 만남에서 보이는 신호를 함께 보기로 했다.</li>
+<li>☐ 결과가 마음에 들지 않아도 상대를 탓하거나 놀리지 않기로 했다.</li>
+</ul>
+
+<h2>10대 친구들이 쓸 때 조심할 점은 무엇인가요?</h2>
+<p class="answer">상대의 이름, 사진, 생년월일은 상대가 원하지 않으면 공유하지 말고, 결과로 누군가를 놀리거나 관계를 단정하지 마세요.</p>
+<p>썸남닷컴은 입력한 정보를 서버에 저장하지 않지만, 결과 화면을 캡처해 퍼뜨리면 상대가 불편할 수 있습니다. 장난이라도 상대가 싫어하면 멈추는 것이 친구 사이를 지키는 방법입니다. 서비스 운영 방식은 <a href="/about/">서비스 소개</a>에서 볼 수 있습니다.</p>
+
+<h2>지금 바로 해 보려면 어디로 가면 되나요?</h2>
+<p class="answer"><a href="/">썸남닷컴 첫 화면</a>에서 바로 시작할 수 있습니다. 한번 들어가서 이런저런 테스트를 해 보면 금방 이해하고 해 볼 수 있을 거예요.</p>
+<p>결과를 본 뒤 연락이나 호감 신호가 궁금하다면 <a href="/guide/contact-psychology/">카톡 답장 속도와 연락 패턴 가이드</a>, <a href="/guide/ssum-stages-checklist/">썸 단계별 체크리스트</a>, <a href="/guide/faq/">썸 테스트 자주 묻는 질문</a>도 함께 읽어 보세요.</p>
+<p><a class="cta-btn" href="/">썸남 테스트 하러 가기</a></p>
+
+<h2>썸남 테스트를 만든 이야기에 관해 자주 묻는 질문은 무엇인가요?</h2>
+<h3>Q. 썸남 테스트 결과는 과학적으로 정확한 궁합인가요?</h3>
+<p>A. 아니요. 이름, 생년월일, MBTI, 사진 색상 같은 입력값을 사이트의 자체 규칙으로 계산한 재미·참고용 결과입니다. 상대의 마음을 확정하는 판정이 아니니 실제 대화와 함께 가볍게 보세요.</p>
+<h3>Q. 썸남 테스트는 AI가 얼굴을 인식해서 관상을 보나요?</h3>
+<p>A. 아니요. 사진을 올리면 사진의 색상 값으로 인상 유형을 자동 선택하는 방식이며, AI 얼굴 인식이 아닙니다. 유형은 직접 골라서 바꿀 수도 있습니다.</p>
+<h3>Q. 입력한 이름이나 사진이 서버에 저장되나요?</h3>
+<p>A. 아니요. 회원가입 없이 쓸 수 있고, 입력한 이름·생년월일과 올린 사진은 사용자 기기 브라우저 안에서만 처리됩니다.</p>
+<h3>Q. 이름 궁합 획수는 어떻게 세나요?</h3>
+<p>A. 어릴 때는 보통 한글 자음과 모음을 획으로 나누어 두 사람 이름의 획수를 번갈아 더한 뒤 남는 수를 궁합 점수로 읽었습니다. 놀이 방식이라 세는 법이 조금씩 다를 수 있고, 결과를 진지하게 받아들일 필요는 없습니다.</p>
+</article>
+</main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="/">썸남 테스트</a>
+        <a href="/guide/">연애 가이드</a>
+        <a href="/saju/">연애 사주</a>
+        <a href="/about/">서비스 소개</a>
+        <a href="/privacy/">개인정보처리방침</a>
+        <a href="/terms/">이용약관</a>
+        <a href="/contact/">문의하기</a>
+      </div>
+      <p>© 2026 썸남닷컴. All rights reserved. 본 콘텐츠는 재미와 자기이해를 위한 참고용 가이드입니다.</p>
+    <p class="ai-disclosure" style="margin:12px 0 0;font-size:12px;line-height:1.7;text-align:center;word-break:keep-all;overflow-wrap:anywhere;"><a href="/about/#ai-disclosure" style="color:inherit;text-decoration:underline;font-weight:700;">AI 활용 안내</a>: 궁합 테스트와 사주 결과는 사이트의 자체 규칙으로 계산하며 재미·참고용입니다. 가이드·기사 본문은 AI 도구를 활용해 초안을 작성할 수 있으며, 운영자가 발행 전에 검토합니다. 금융·의료·법률 상담을 대신하지 않습니다.</p>
+</div>
+  </footer>
+</body>
+</html>
