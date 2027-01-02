@@ -1,0 +1,20 @@
+# 썸남닷컴 (ssumnam.com)
+
+> 썸남닷컴(ssumnam.com)은 친구나 짝사랑 상대(썸남·썸녀, 짝남·짝녀)와의 성향 차이를 쉽고 재미있게 이해하도록 만든 무료 연애·궁합 웹 서비스입니다. MBTI, 생년월일 기반 사주 오행, 별자리, 이름점, 혈액형 등을 활용한 썸 테스트와 연애 사주·2인 궁합, 10·20대를 위한 썸·짝사랑 연애 가이드를 제공합니다. 회원가입 없이 이용할 수 있고, 입력한 정보는 브라우저 안에서만 처리됩니다. 결과는 재미와 자기이해를 위한 참고용입니다. 운영: JSMIKE.
+
+## 주요 페이지
+
+- [썸남 테스트 홈](https://ssumnam.com/): 썸 점수·호감 단계 테스트
+- [연애 가이드](https://ssumnam.com/guide/): 썸 신호, 짝사랑, 고백 타이밍 등 연애 가이드 모음
+- [연애 사주 & 2인 궁합](https://ssumnam.com/saju/)
+- [2027 연애운](https://ssumnam.com/saju/2027/)
+- [사주 해설 가이드](https://ssumnam.com/saju/guide/)
+- [사주 이론](https://ssumnam.com/saju/theory/)
+- [자주 묻는 질문](https://ssumnam.com/guide/faq/)
+
+## 사이트 정보
+
+- [서비스 소개](https://ssumnam.com/about/)
+- [문의하기](https://ssumnam.com/contact/)
+- [개인정보처리방침](https://ssumnam.com/privacy/)
+- [이용약관](https://ssumnam.com/terms/)

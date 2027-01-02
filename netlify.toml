@@ -37,3 +37,19 @@
   to = "/terms/"
   status = 301
   force = true
+
+# 이미지·아이콘은 7일 캐시 (파일명이 바뀌지 않으므로 장기 immutable은 쓰지 않음)
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
